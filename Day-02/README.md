@@ -197,7 +197,7 @@ Actual drain current depends on the transistor model, geometry, bias conditions,
 
 ---
 
-## 6. Practical Experiment 1 — NMOS ID vs VDS Simulation
+## 6. Practical Experiment 1 — NMOS \(I_D\)-\(V_{DS}\) Simulation
 
 ### Objective
 
@@ -259,11 +259,13 @@ Navigate to the directory containing the netlist:
 cd Day-02
 ```
 
-Run the simulation:
+Run the NMOS output-characteristic netlist:
 
 ```bash
-ngspice day2_nfet_idvds.spice
+ngspice <your_ID_VDS_netlist>.spice
 ```
+
+Replace the placeholder with the actual filename of your \(I_D\)-\(V_{DS}\) netlist.
 
 If the netlist does not execute the analysis automatically, run the appropriate commands inside Ngspice:
 
@@ -273,19 +275,23 @@ run
 
 Use the current and voltage vectors defined in the netlist to generate the drain-current plot.
 
-```
+### Simulation Result
+
+The following plot shows the NMOS output characteristics obtained from the SPICE simulation.
+
+![NMOS ID versus VDS output characteristics](images/day2_nfet_idvds.png)
 
 ### Observations
 
+- Multiple output characteristic curves are obtained for different gate-bias conditions.
 - Drain current increases as gate-to-source voltage increases.
-- Different gate bias conditions produce different output characteristic curves.
 - Drain current initially increases with drain-to-source voltage in the linear region.
-- The transistor approaches saturation as drain voltage increases.
-- Velocity saturation can affect the output characteristics of short-channel devices.
+- The curves become less steep as the transistor approaches saturation.
+- Short-channel effects can influence the saturation behaviour.
 
 ---
 
-## 7. Practical Experiment 2 — NMOS ID vs VGS Simulation
+## 7. Practical Experiment 2 — NMOS \(I_D\)-\(V_{GS}\) Simulation
 
 ### Objective
 
@@ -329,8 +335,10 @@ $$
 
 ### Simulation Command
 
+The screenshot shows the netlist filename:
+
 ```bash
-ngspice day2_nfet_idvgs.spice
+ngspice day2_nfet_idvgs_L015_W039.spice
 ```
 
 If required, execute the simulation interactively:
@@ -341,12 +349,16 @@ run
 
 Generate the plot using the actual drain-current and gate-voltage vectors defined in the testbench.
 
-```
+### Simulation Result
+
+The following plot shows the NMOS transfer characteristic obtained from the SPICE simulation.
+
+![NMOS ID versus VGS transfer characteristic](images/day2_nfet_idvgs.png)
 
 ### Observations
 
 - Drain current is controlled by gate-to-source voltage.
-- Below threshold, the transistor operates in the subthreshold region.
+- At lower gate voltages, the drain current is very small.
 - As gate voltage increases, channel formation becomes stronger.
 - Drain current increases with gate overdrive.
 - Short-channel effects can change the relationship between gate voltage and drain current.
@@ -376,7 +388,6 @@ V_{TH}=\text{To be filled from actual simulation}
 $$
 
 Do not use a threshold-voltage value from another device or simulation as your own result.
-
 
 ---
 
@@ -597,8 +608,6 @@ $$
 
 The corresponding output voltages should be obtained from the actual characteristic intersections.
 
-```
-
 ---
 
 ## 12. Voltage Transfer Characteristic (VTC)
@@ -649,16 +658,7 @@ $$
 
 The exact switching threshold depends on transistor strength, threshold voltages, device dimensions, and operating conditions.
 
-### 12.3 VTC Plot
-
-The final VTC is obtained by plotting the output voltage against the input voltage.
-
-```markdown
-<img width="1917" height="1117" alt="Screenshot 2026-12-17 193537" src="https://github.com/user-attachments/assets/78a778a3-2e36-4ed7-a400-8662dcd15cc7" />
-
-```
-
-### 12.4 VTC Observation Table
+### 12.3 VTC Observation Table
 
 Fill this table using the actual simulation results.
 
@@ -675,7 +675,6 @@ Fill this table using the actual simulation results.
 The transistor operating regions at intermediate input voltages must be determined from the actual bias conditions, rather than assumed from the input voltage alone.
 
 ---
-
 
 ## 13. Key Learnings
 
