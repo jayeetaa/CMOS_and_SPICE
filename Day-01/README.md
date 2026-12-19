@@ -479,7 +479,8 @@ Expected qualitative behaviour:
 
 The following screenshot shows the Ngspice simulation output for the NMOS circuit.
 
-<img width="1917" height="1117" alt="NMOS SPICE Simulation Output" src="https://github.com/user-attachments/assets/8f2b46d8-51e0-4035-a92b-8100d6f95a24" />
+<img width="1917" height="1117" alt="Screenshot 2026-12-17 193537" src="https://github.com/user-attachments/assets/4ec2c7f8-5b7e-4bb9-86e2-cc9eed5f8f14" />
+
 
 ---
 
