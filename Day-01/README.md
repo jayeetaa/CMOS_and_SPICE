@@ -497,6 +497,8 @@ CMOS_and_SPICE/
 ```markdown
 <img width="1917" height="1117" alt="Screenshot 2026-12-17 193537" src="https://github.com/user-attachments/assets/8f2b46d8-51e0-4035-a92b-8100d6f95a24" />
 
+---
+
 ## 11. Key Learnings
 
 Through this experiment, I learned:
