@@ -493,19 +493,9 @@ CMOS_and_SPICE/
         └── nmos_dc_plot.png
 ```
 
-Once the screenshots are uploaded, add them to this README using:
 
 ```markdown
-![NMOS SPICE Netlist](Screenshots/nmos_netlist.png)
-
-![Ngspice Terminal](Screenshots/ngspice_terminal.png)
-
-![NMOS DC Simulation Plot](Screenshots/nmos_dc_plot.png)
-```
-
-Replace the example filenames with the exact filenames in your repository.
-
----
+<img width="1917" height="1117" alt="Screenshot 2026-12-17 193537" src="https://github.com/user-attachments/assets/8f2b46d8-51e0-4035-a92b-8100d6f95a24" />
 
 ## 11. Key Learnings
 
