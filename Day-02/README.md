@@ -279,7 +279,8 @@ Use the current and voltage vectors defined in the netlist to generate the drain
 
 The following plot shows the NMOS output characteristics obtained from the SPICE simulation.
 
-![NMOS ID versus VDS output characteristics](images/day2_nfet_idvds.png)
+<img width="1917" height="1060" alt="Screenshot 2026-12-18 152456" src="https://github.com/user-attachments/assets/c77452d6-518d-48cb-a74c-3e7f765f0a7c" />
+
 
 ### Observations
 
@@ -353,7 +354,8 @@ Generate the plot using the actual drain-current and gate-voltage vectors define
 
 The following plot shows the NMOS transfer characteristic obtained from the SPICE simulation.
 
-![NMOS ID versus VGS transfer characteristic](images/day2_nfet_idvgs.png)
+<img width="1917" height="1198" alt="Screenshot 2026-12-18 154428" src="https://github.com/user-attachments/assets/cbb8b4bf-21a1-42a2-bcfa-df1e82a563bc" />
+
 
 ### Observations
 
