@@ -273,16 +273,6 @@ run
 
 Use the current and voltage vectors defined in the netlist to generate the drain-current plot.
 
-### Simulation Results
-
-Add your actual netlist and simulation screenshots here.
-
-Example:
-
-```markdown
-![NMOS ID vs VDS Netlist](Screenshots/day2_nfet_idvds_netlist.png)
-
-![NMOS ID vs VDS Waveform](Screenshots/day2_nfet_idvds_waveform.png)
 ```
 
 ### Observations
@@ -351,16 +341,6 @@ run
 
 Generate the plot using the actual drain-current and gate-voltage vectors defined in the testbench.
 
-### Simulation Results
-
-Add your actual netlist and waveform screenshots here.
-
-Example:
-
-```markdown
-![NMOS ID vs VGS Netlist](Screenshots/day2_nfet_idvgs_netlist.png)
-
-![NMOS ID vs VGS Waveform](Screenshots/day2_nfet_idvgs_waveform.png)
 ```
 
 ### Observations
@@ -397,11 +377,6 @@ $$
 
 Do not use a threshold-voltage value from another device or simulation as your own result.
 
-### Simulation Screenshot
-
-```markdown
-![NMOS Threshold Voltage Extraction](Screenshots/day2_threshold_extraction.png)
-```
 
 ---
 
@@ -584,12 +559,6 @@ The PMOS output characteristic represents drain current as a function of drain-t
 As the magnitude of the PMOS gate-to-source voltage increases, the magnitude of its drain current generally increases.
 
 Care must be taken with voltage and current signs when comparing PMOS and NMOS plots.
-
-### Simulation Screenshots
-
-```markdown
-<img width="1917" height="1060" alt="Screenshot 2026-12-18 152456" src="https://github.com/user-attachments/assets/611dd6e5-0f09-4273-9dde-e1cd4a77a38a" />
-
 
 ---
 
