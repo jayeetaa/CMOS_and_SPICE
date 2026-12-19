@@ -588,12 +588,8 @@ Care must be taken with voltage and current signs when comparing PMOS and NMOS p
 ### Simulation Screenshots
 
 ```markdown
-![NMOS Output Characteristics](Screenshots/nmos_output_characteristics.png)
+<img width="1917" height="1060" alt="Screenshot 2026-12-18 152456" src="https://github.com/user-attachments/assets/611dd6e5-0f09-4273-9dde-e1cd4a77a38a" />
 
-![PMOS Output Characteristics](Screenshots/pmos_output_characteristics.png)
-
-![Combined NMOS and PMOS Characteristics](Screenshots/cmos_combined_characteristics.png)
-```
 
 ---
 
@@ -632,10 +628,6 @@ $$
 
 The corresponding output voltages should be obtained from the actual characteristic intersections.
 
-### Load-Line Screenshot
-
-```markdown
-![CMOS Inverter Load-Line Analysis](Screenshots/cmos_loadline_analysis.png)
 ```
 
 ---
@@ -693,7 +685,8 @@ The exact switching threshold depends on transistor strength, threshold voltages
 The final VTC is obtained by plotting the output voltage against the input voltage.
 
 ```markdown
-![CMOS Inverter Voltage Transfer Characteristic](Screenshots/cmos_vtc.png)
+<img width="1917" height="1117" alt="Screenshot 2026-12-17 193537" src="https://github.com/user-attachments/assets/78a778a3-2e36-4ed7-a400-8662dcd15cc7" />
+
 ```
 
 ### 12.4 VTC Observation Table
@@ -714,41 +707,8 @@ The transistor operating regions at intermediate input voltages must be determin
 
 ---
 
-## 13. Simulation Folder Structure
 
-A suggested folder structure for Day 02 is:
-
-```text
-CMOS_and_SPICE/
-│
-├── Day-01/
-│   ├── README.md
-│   └── ...
-│
-└── Day-02/
-    ├── README.md
-    │
-    ├── day2_nfet_idvds.spice
-    ├── day2_nfet_idvgs.spice
-    │
-    └── Screenshots/
-        ├── day2_nfet_idvds_netlist.png
-        ├── day2_nfet_idvds_waveform.png
-        ├── day2_nfet_idvgs_netlist.png
-        ├── day2_nfet_idvgs_waveform.png
-        ├── day2_threshold_extraction.png
-        ├── nmos_output_characteristics.png
-        ├── pmos_output_characteristics.png
-        ├── cmos_combined_characteristics.png
-        ├── cmos_loadline_analysis.png
-        └── cmos_vtc.png
-```
-
-Replace the example image filenames with the exact filenames uploaded to your repository.
-
----
-
-## 14. Key Learnings
+## 13. Key Learnings
 
 Through Day 02, I studied:
 
@@ -767,7 +727,7 @@ Through Day 02, I studied:
 
 ---
 
-## 15. Conclusion
+## 14. Conclusion
 
 Day 02 connected MOSFET device physics with practical SPICE simulation and CMOS inverter analysis.
 
