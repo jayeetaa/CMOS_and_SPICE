@@ -1,341 +1,331 @@
 
-# Day 01 – CMOS Fundamentals and NMOS Transistor Characteristics Using SKY130
+# CMOS and SPICE — Day 01
 
-## 1. Introduction
+## Introduction
 
-Day 01 focuses on understanding CMOS fundamentals, NMOS transistor operation, MOSFET characteristics, and SPICE-based circuit simulation using the SKY130 Process Design Kit (PDK).
+This repository documents my learning of **CMOS fundamentals, NMOS transistor operation, MOSFET characteristics, and SPICE simulation** using the SKY130 process design kit (PDK).
 
-The objective is to understand how an NMOS transistor behaves under different biasing conditions and analyse its electrical characteristics through simulation.
+The objective of Day 01 is to understand how an NMOS transistor operates in different regions and how its electrical behaviour can be studied using circuit simulation.
 
-### Topics Covered
+## Topics Covered
 
-- Introduction to CMOS technology.
-- NMOS transistor structure and operation.
-- Threshold voltage and channel formation.
-- Body effect.
-- NMOS drain current characteristics.
-- Cutoff, linear, and saturation regions.
-- Channel-length modulation.
-- Introduction to SPICE simulation.
-- SKY130 PDK and transistor model exploration.
-- DC operating-point and DC sweep analysis using Ngspice.
-
----
-
-## 2. NMOS Transistor Structure
-
-A Metal-Oxide-Semiconductor Field-Effect Transistor (MOSFET) is a voltage-controlled semiconductor device widely used in digital and analog integrated circuits.
-
-An NMOS transistor consists of four terminals:
-
-1. **Gate (G):** Controls the formation of the conducting channel.
-2. **Drain (D):** Terminal through which conventional drain current enters the NMOS.
-3. **Source (S):** Terminal from which electrons enter the channel.
-4. **Body (B):** Semiconductor substrate in which the transistor is fabricated.
-
-The gate is insulated from the semiconductor by a thin oxide layer.
-
-### Working Principle
-
-- When the gate-to-source voltage is below the threshold voltage, the transistor is in the cutoff region.
-- When the gate-to-source voltage exceeds the threshold voltage, an inversion channel forms beneath the gate.
-- Applying a drain-to-source voltage causes electrons to move through the channel.
-- The gate voltage controls the channel conductivity and drain current.
+- Introduction to CMOS technology
+- NMOS transistor structure and operation
+- Threshold voltage
+- Body effect
+- NMOS operating regions
+- Drain current equations
+- Channel length modulation
+- Introduction to SPICE simulation
+- SKY130 PDK and NMOS device models
+- DC operating point and DC sweep analysis
 
 ---
 
-## 3. Threshold Voltage and Channel Formation
+## 1. NMOS Transistor Fundamentals
 
-Threshold voltage is the minimum gate-to-source voltage required to form a strong inversion channel in an NMOS transistor.
+An NMOS (N-channel Metal-Oxide-Semiconductor) transistor is a voltage-controlled semiconductor device.
 
-It is represented by:
+It consists of four terminals:
+
+| Terminal | Symbol | Function |
+|---|---|---|
+| Gate | G | Controls the channel formation |
+| Drain | D | Current enters or leaves the drain terminal, depending on operating conditions |
+| Source | S | Provides the source terminal for channel carriers |
+| Body | B | Semiconductor substrate terminal |
+
+The gate voltage controls the formation of a conductive channel between the drain and source.
+
+When the gate-to-source voltage exceeds the threshold voltage, an inversion channel forms and the transistor can conduct current.
+
+### Important voltages
+
+Gate-to-source voltage:
 
 $$
-\boxed{V_T}
+V_{GS}=V_G-V_S
 $$
 
-When the applied gate-to-source voltage is below the threshold voltage, the transistor operates in the cutoff region.
-
-### 3.1 Body Effect
-
-The threshold voltage of a MOSFET changes when the source-to-body voltage changes. This phenomenon is called the **Body Effect**.
-
-The threshold voltage considering body effect is:
+Drain-to-source voltage:
 
 $$
-\boxed{
-V_T = V_{T0} + \gamma
+V_{DS}=V_D-V_S
+$$
+
+Source-to-body voltage:
+
+$$
+V_{SB}=V_S-V_B
+$$
+
+---
+
+## 2. Threshold Voltage
+
+The **threshold voltage** (\(V_T\)) is the minimum gate-to-source voltage required to form a strong inversion channel in an NMOS transistor.
+
+The transistor begins conducting significantly when:
+
+$$
+V_{GS}>V_T
+$$
+
+Threshold voltage depends on several factors, including:
+
+- Semiconductor substrate doping
+- Oxide thickness
+- Gate material and work-function difference
+- Source-to-body voltage
+- Manufacturing process variations
+- Temperature
+
+### Body Effect
+
+The body effect describes the change in threshold voltage caused by a difference in voltage between the source and body terminals.
+
+The threshold voltage with body bias is:
+
+$$
+V_T=V_{T0}+\gamma
 \left[
-\sqrt{2\phi_F + V_{SB}}
--
-\sqrt{2\phi_F}
+\sqrt{2\phi_F+V_{SB}}-\sqrt{2\phi_F}
 \right]
-}
 $$
 
 Where:
 
-- $V_T$ = Threshold voltage with body effect.
-- $V_{T0}$ = Threshold voltage at zero source-to-body bias.
-- $\gamma$ = Body-effect coefficient.
-- $\phi_F$ = Fermi potential magnitude.
-- $V_{SB}$ = Source-to-body voltage.
+- \(V_T\) = Threshold voltage with body bias
+- \(V_{T0}\) = Threshold voltage when \(V_{SB}=0\)
+- \(\gamma\) = Body-effect coefficient
+- \(\phi_F\) = Fermi potential
+- \(V_{SB}\) = Source-to-body voltage
 
-**Observation:** Increasing the reverse bias between the source and body increases the NMOS threshold voltage.
+For a typical NMOS transistor, increasing positive \(V_{SB}\) increases the threshold voltage.
 
-### 3.2 Overdrive Voltage
+### Overdrive Voltage
 
-Overdrive voltage is the amount by which the gate-to-source voltage exceeds the threshold voltage.
+The overdrive voltage is the gate-to-source voltage above the threshold voltage.
 
 $$
-\boxed{
-V_{OV} = V_{GS} - V_T
-}
+V_{OV}=V_{GS}-V_T
 $$
 
-Where:
-
-- $V_{OV}$ = Overdrive voltage.
-- $V_{GS}$ = Gate-to-source voltage.
-- $V_T$ = Threshold voltage.
+It determines how strongly the transistor is turned on.
 
 ---
 
-## 4. NMOS Operating Regions
+## 3. NMOS Operating Regions
 
-An NMOS transistor operates in three major regions:
+An NMOS transistor operates in three main regions:
 
-1. Cutoff region.
-2. Linear or Triode region.
-3. Saturation region.
+1. Cutoff region
+2. Linear (Triode) region
+3. Saturation region
 
-### 4.1 Cutoff Region
+### 3.1 Cutoff Region
 
-The cutoff condition is:
+The transistor is in cutoff when the gate-to-source voltage is below the threshold voltage.
 
-$$
-\boxed{V_{GS} < V_T}
-$$
-
-In the ideal MOSFET model, the drain current is approximately zero.
+Condition:
 
 $$
-\boxed{I_D \approx 0}
+V_{GS}<V_T
 $$
 
-The transistor behaves like an open switch in the ideal cutoff model.
-
-Practical transistor models also account for subthreshold leakage current.
-
-### 4.2 Linear or Triode Region
-
-The linear region occurs when the gate-to-source voltage exceeds the threshold voltage and the drain-to-source voltage is smaller than the overdrive voltage.
-
-The conditions are:
+Ideally, the drain current is zero:
 
 $$
-\boxed{V_{GS} > V_T}
+I_D\approx 0
 $$
 
-$$
-\boxed{
-0 \leq V_{DS} < V_{GS} - V_T
-}
-$$
+In practical devices, a small subthreshold leakage current may still flow.
 
-In this region, a conducting channel exists between the source and drain.
+### 3.2 Linear (Triode) Region
 
-The drain current is given by:
+The transistor operates in the linear region when:
 
 $$
-\boxed{
-I_D = k_n
+V_{GS}>V_T
+$$
+
+and
+
+$$
+0\leq V_{DS}<V_{GS}-V_T
+$$
+
+A conductive channel exists between the source and drain.
+
+The ideal long-channel drain current equation is:
+
+$$
+I_D=k_n
 \left[
 (V_{GS}-V_T)V_{DS}
--
-\frac{V_{DS}^{2}}{2}
+-\frac{V_{DS}^{2}}{2}
 \right]
-}
-$$
-
-The transconductance parameter is:
-
-$$
-\boxed{
-k_n = \mu_n C_{ox}\frac{W}{L}
-}
 $$
 
 Where:
 
-- $I_D$ = Drain current.
-- $\mu_n$ = Electron mobility.
-- $C_{ox}$ = Gate oxide capacitance per unit area.
-- $W$ = Channel width.
-- $L$ = Channel length.
-
-For a small drain-to-source voltage, the quadratic term can be neglected.
-
-The approximate drain current becomes:
-
 $$
-\boxed{
-I_D \approx k_n(V_{GS}-V_T)V_{DS}
-}
+k_n=\mu_n C_{ox}\frac{W}{L}
 $$
 
-The approximate ON resistance is:
+Here:
+
+- \(\mu_n\) = Electron mobility
+- \(C_{ox}\) = Gate oxide capacitance per unit area
+- \(W\) = Channel width
+- \(L\) = Channel length
+
+For small \(V_{DS}\), the drain current can be approximated as:
 
 $$
-\boxed{
-R_{ON} \approx
+I_D\approx k_n(V_{GS}-V_T)V_{DS}
+$$
+
+The transistor behaves approximately like a voltage-controlled resistor.
+
+Approximate ON resistance:
+
+$$
+R_{ON}\approx
 \frac{1}{k_n(V_{GS}-V_T)}
-}
 $$
 
-**Observation:** In the linear region, the NMOS behaves approximately like a voltage-controlled resistor.
+### 3.3 Saturation Region
 
-### 4.3 Saturation Region
-
-As the drain-to-source voltage increases, the inversion channel becomes narrower near the drain.
-
-The boundary between the linear and saturation regions occurs when:
+The transistor operates in saturation when:
 
 $$
-\boxed{
-V_{DS(sat)} = V_{GS}-V_T
-}
+V_{GS}>V_T
 $$
 
-The saturation condition is:
+and
 
 $$
-\boxed{
-V_{DS} \geq V_{GS}-V_T
-}
+V_{DS}\geq V_{GS}-V_T
 $$
 
-At the onset of saturation, the channel is pinched off near the drain.
+The channel is pinched off near the drain end.
 
-The ideal saturation drain current is:
+The boundary between the linear and saturation regions is:
 
 $$
-\boxed{
-I_{D(sat)} =
+V_{DS(sat)}=V_{GS}-V_T
+$$
+
+The ideal long-channel saturation drain current is:
+
+$$
+I_{D(sat)}=
 \frac{1}{2}k_n(V_{GS}-V_T)^2
-}
 $$
 
-**Observation:** In the ideal long-channel model, the saturation drain current is independent of drain-to-source voltage.
+The saturation current is approximately independent of \(V_{DS}\) in the ideal long-channel model.
 
-### 4.4 Channel-Length Modulation
+### Channel Length Modulation
 
-In a practical MOSFET, increasing the drain-to-source voltage beyond the saturation boundary slightly reduces the effective channel length.
-
-This phenomenon is called **Channel-Length Modulation**.
+In practical MOSFETs, the effective channel length decreases as the drain-to-source voltage increases in saturation.
 
 The effective channel length is:
 
 $$
-\boxed{
-L_{eff} = L-\Delta L
-}
+L_{eff}=L-\Delta L
 $$
 
-The drain current considering channel-length modulation is:
+The drain current can be approximated by including channel length modulation:
 
 $$
-\boxed{
-I_D =
+I_D=
 \frac{1}{2}k_n(V_{GS}-V_T)^2
 (1+\lambda V_{DS})
-}
 $$
 
 Where:
 
-- $\lambda$ = Channel-length modulation parameter.
-- $V_{DS}$ = Drain-to-source voltage.
-- $L_{eff}$ = Effective channel length.
-- $\Delta L$ = Reduction in channel length.
+- \(\lambda\) = Channel length modulation coefficient
+- \(V_{DS}\) = Drain-to-source voltage
 
-**Observation:** Channel-length modulation causes the saturation-region drain current to increase slightly with drain-to-source voltage.
+This effect causes the saturation drain current to increase slightly with increasing \(V_{DS}\).
 
 ---
 
-## 5. Introduction to SPICE
+## 4. Introduction to SPICE Simulation
 
 SPICE stands for **Simulation Program with Integrated Circuit Emphasis**.
 
-It is used to simulate and analyse the electrical behaviour of electronic circuits.
+It is used to simulate and analyse electronic circuits using mathematical models of circuit components.
 
-SPICE helps circuit designers evaluate circuit behaviour before physical fabrication.
+SPICE helps engineers understand circuit behaviour before physical fabrication.
 
 ### Common SPICE Analyses
 
 | Analysis | Description |
 |---|---|
-| `.op` | Calculates the DC operating point. |
-| `.dc` | Performs DC voltage or current sweeps. |
-| `.tran` | Performs transient analysis. |
-| `.ac` | Performs AC frequency analysis. |
+| `.op` | Calculates the DC operating point |
+| `.dc` | Performs a DC voltage or current sweep |
+| `.tran` | Performs transient time-domain analysis |
+| `.ac` | Performs small-signal AC frequency analysis |
 
-### Tools Used
-
-- **Ngspice:** Open-source circuit simulation tool.
-- **SKY130 PDK:** Open-source 130 nm process design kit.
-- **SkyWater Device Models:** Semiconductor device models used for circuit simulation.
+For this experiment, `.op` and `.dc` analyses are used to study NMOS behaviour.
 
 ---
 
-## 6. SKY130 PDK – NMOS Device
+## 5. SKY130 PDK
 
-The SKY130 PDK provides technology files, transistor models, and design information for the SkyWater 130 nm process.
+The SKY130 PDK provides semiconductor process information and device models for circuit design and simulation.
 
-The NMOS device used in this exercise is:
+It includes transistor models, technology files, and other information required for semiconductor design workflows.
 
-`sky130_fd_pr__nfet_01v8`
-
-### Device Configuration
+### NMOS Device Used
 
 | Parameter | Value |
 |---|---|
-| Technology | SKY130 |
-| Device Type | NMOS |
-| Device Model | `sky130_fd_pr__nfet_01v8` |
-| Channel Width (W) | 5 |
-| Channel Length (L) | 2 |
-| Supply Voltage | 1.8 V |
-| Temperature Parameter | 27°C |
-| Process Corner | TT |
+| PDK | SKY130 |
+| Device | `sky130_fd_pr__nfet_01v8` |
+| Transistor type | NMOS |
+| Model corner | `tt` |
+| Supply voltage used | 1.8 V |
+| Channel width parameter | 5 |
+| Channel length parameter | 2 |
 
-The TT corner represents the Typical-Typical process condition.
+The model corner `tt` represents the Typical-Typical process corner.
 
-*Note: The width and length values above are the values specified in the netlist. Their physical units depend on the model's geometry scaling configuration.*
+The width and length values are the geometry parameters specified in the netlist. Their physical interpretation depends on the model's geometry scaling conventions.
 
 ---
 
-## 7. NMOS SPICE Netlist
+## 6. NMOS SPICE Netlist
 
-The following netlist is used to configure the NMOS transistor and perform DC analysis.
+The following netlist is used for the NMOS DC simulation.
+
+**File:** `day1_nmos.spice`
 
 ```spice
-* Model Description
+* Day 01 - NMOS DC Simulation using SKY130
+
 .param temp=27
 
-* Including SKY130 library files
 .lib "sky130_fd_pr/models/sky130.lib.spice" tt
 
-* Netlist Description
+* NMOS transistor
+* Terminal order: Drain Gate Source Body
 XM1 Vdd n1 0 0 sky130_fd_pr__nfet_01v8 w=5 l=2
 
+* Gate input resistor
 R1 n1 in 55
 
+* Voltage sources
 Vdd vdd 0 1.8V
 Vin in 0 1.8V
 
-* Simulation commands
+* DC operating point analysis
 .op
+
+* DC sweep analysis
 .dc Vdd 0 1.8 0.1 Vin 0 1.8 0.2
 
 .control
@@ -347,58 +337,48 @@ setplot dc1
 .end
 ```
 
-### 7.1 Netlist Explanation
+### Netlist Explanation
 
-| Netlist Element | Description |
+| Statement | Purpose |
 |---|---|
-| `.param temp=27` | Defines a temperature parameter. |
-| `.lib ... tt` | Loads the SKY130 Typical-Typical model corner. |
-| `XM1` | Instantiates the SKY130 NMOS device. |
-| `w=5` | Specifies the transistor width parameter. |
-| `l=2` | Specifies the transistor length parameter. |
-| `R1` | Connects a 55 Ω series resistance to the gate input. |
-| `Vdd` | Drain supply voltage source. |
-| `Vin` | Gate input voltage source. |
-| `.op` | Performs DC operating-point analysis. |
-| `.dc` | Performs a double DC sweep. |
-| `.control` | Starts the Ngspice control block. |
-| `run` | Executes the simulation. |
-| `display` | Displays available simulation vectors. |
-| `setplot dc1` | Selects the DC analysis plot. |
-| `.end` | Terminates the netlist. |
+| `.param temp=27` | Defines a temperature parameter |
+| `.lib ... tt` | Loads the SKY130 Typical-Typical model corner |
+| `XM1` | Instantiates the SKY130 NMOS device |
+| `R1 n1 in 55` | Connects a 55-ohm resistor between input and gate node |
+| `Vdd` | Defines the drain supply voltage |
+| `Vin` | Defines the gate input voltage |
+| `.op` | Performs DC operating point analysis |
+| `.dc` | Performs DC voltage sweeps |
+| `.control` | Starts the SPICE control block |
+| `run` | Executes the simulation |
+| `display` | Displays available simulation vectors |
+| `setplot dc1` | Selects the DC analysis plot |
+| `.end` | Ends the netlist |
 
-### 7.2 NMOS Terminal Connections
+### NMOS Terminal Connection
 
-The NMOS subcircuit instance uses the terminal order:
+The MOSFET instance follows this terminal order:
 
 $$
-\boxed{
-D \quad G \quad S \quad B
-}
+D\quad G\quad S\quad B
 $$
 
-For the instance:
-
-```spice
-XM1 Vdd n1 0 0 sky130_fd_pr__nfet_01v8 w=5 l=2
-```
-
-The connections are:
+For this experiment:
 
 | Terminal | Connection |
 |---|---|
-| Drain | `Vdd` |
-| Gate | `n1` |
+| Drain | Vdd |
+| Gate | n1 |
 | Source | Ground |
 | Body | Ground |
 
-The gate input `Vin` is connected to `n1` through the 55 Ω resistor.
+The input voltage `Vin` is connected to the gate node through the 55-ohm resistor.
 
 ---
 
-## 8. DC Sweep Analysis
+## 7. DC Sweep Analysis
 
-The DC sweep command used in the netlist is:
+The DC sweep command used in this experiment is:
 
 ```spice
 .dc Vdd 0 1.8 0.1 Vin 0 1.8 0.2
@@ -406,97 +386,53 @@ The DC sweep command used in the netlist is:
 
 This command performs a nested DC sweep.
 
-### 8.1 Drain Voltage Sweep
+### Drain Supply Sweep
 
-The drain supply voltage is varied from 0 V to 1.8 V in increments of 0.1 V.
+The drain supply voltage is swept from 0 V to 1.8 V in steps of 0.1 V.
 
 $$
-\boxed{
-V_{DD}: 0 \rightarrow 1.8\text{ V}
-}
+N_{Vdd}=\frac{1.8-0}{0.1}+1
 $$
 
 $$
-\boxed{
-\Delta V_{DD}=0.1\text{ V}
-}
+N_{Vdd}=19
 $$
 
-Number of drain voltage points:
+### Gate Input Sweep
+
+The gate input voltage is swept from 0 V to 1.8 V in steps of 0.2 V.
 
 $$
-N_{VDD} =
-\frac{1.8-0}{0.1}+1
-$$
-
-$$
-\boxed{
-N_{VDD}=19
-}
-$$
-
-### 8.2 Gate Input Voltage Sweep
-
-The gate input voltage is varied from 0 V to 1.8 V in increments of 0.2 V.
-
-$$
-\boxed{
-V_{in}: 0 \rightarrow 1.8\text{ V}
-}
+N_{Vin}=\frac{1.8-0}{0.2}+1
 $$
 
 $$
-\boxed{
-\Delta V_{in}=0.2\text{ V}
-}
-$$
-
-Number of gate input voltage points:
-
-$$
-N_{Vin} =
-\frac{1.8-0}{0.2}+1
-$$
-
-$$
-\boxed{
 N_{Vin}=10
-}
 $$
 
-### 8.3 Total Sweep Combinations
-
-The total number of voltage combinations is:
-
-$$
-N_{total}=N_{VDD}\times N_{Vin}
-$$
+### Total Sweep Combinations
 
 $$
 N_{total}=19\times10
 $$
 
 $$
-\boxed{
 N_{total}=190
-}
 $$
 
-The sweep produces 190 voltage combinations.
+Therefore, the simulation evaluates 190 combinations of the two swept voltage sources.
 
 ---
 
-## 9. Running the Simulation Using Ngspice
+## 8. Running the Simulation
 
-Ngspice is used to execute the SPICE netlist and inspect the simulation results.
-
-### Run the Netlist
+Open the terminal in the directory containing the netlist and run:
 
 ```bash
 ngspice day1_nmos.spice
 ```
 
-Alternatively, start Ngspice first:
+Alternatively, open the Ngspice interactive terminal:
 
 ```bash
 ngspice
@@ -508,7 +444,9 @@ Then load the netlist:
 source day1_nmos.spice
 ```
 
-### Plot Drain Current
+The simulation executes the DC analysis and makes the resulting vectors available for inspection.
+
+### Plotting Drain Current
 
 The drain current can be plotted using:
 
@@ -516,213 +454,87 @@ The drain current can be plotted using:
 plot -vdd#branch
 ```
 
-The negative sign accounts for the voltage-source current reference direction in Ngspice.
-
-### Simulation Workflow
-
-1. Load the SKY130 device model.
-2. Configure the NMOS transistor.
-3. Define the drain and gate input voltage sources.
-4. Execute the DC operating-point analysis.
-5. Perform the nested DC sweep.
-6. Inspect the generated simulation vectors.
-7. Plot the drain current characteristics.
+The negative sign accounts for the current reference direction of the voltage source.
 
 ---
 
-## 10. Simulation Results and Observations
+## 9. Simulation Observations
 
-The DC sweep is used to study how the NMOS drain current changes with drain voltage for different gate input voltage values.
+The DC sweep helps examine the relationship between the drain supply voltage, gate input voltage, and NMOS drain current.
 
-### Expected NMOS Characteristics
+Expected qualitative behaviour:
 
-**Cutoff Region**
+- When the gate voltage is below the threshold voltage, the transistor is in cutoff, apart from leakage current.
+- When the transistor is turned on and the drain voltage is relatively small, it operates in the linear region.
+- As the drain-to-source voltage increases, the transistor approaches saturation.
+- In saturation, the drain current is approximately constant in the ideal long-channel model.
+- Practical device models may show a gradual increase in drain current due to channel length modulation and other non-ideal effects.
 
-- Gate-to-source voltage is below threshold voltage.
-- The transistor is ideally OFF.
-- Drain current is approximately zero in the ideal model.
+**Note:** Actual current values and plots should be taken directly from the simulation output. No numerical simulation results are assumed in this README.
 
-**Linear Region**
+---
 
-- Gate-to-source voltage exceeds threshold voltage.
-- A conducting channel exists.
-- Drain current increases with drain-to-source voltage.
+## 10. Simulation Screenshots
 
-**Saturation Region**
+Add your actual Ngspice screenshots to the `Screenshots` folder.
 
-- Drain-to-source voltage reaches or exceeds the saturation boundary.
-- The channel is pinched off near the drain.
-- Drain current becomes relatively constant in the ideal model.
+Suggested folder structure:
 
-**Channel-Length Modulation**
-
-- Practical transistor models show a slight increase in drain current with increasing drain-to-source voltage in saturation.
-
-### Simulation Screenshots
-
-Upload the actual simulation screenshots into a `Screenshots` folder and embed them here.
-
-Example:
-
-```markdown
-![NMOS DC Sweep](Screenshots/nmos_dc_sweep.png)
-
-![NMOS Drain Current Characteristics](Screenshots/nmos_characteristics.png)
+```text
+CMOS_and_SPICE/
+│
+└── Day-01/
+    ├── README.md
+    ├── day1_nmos.spice
+    │
+    └── Screenshots/
+        ├── nmos_netlist.png
+        ├── ngspice_terminal.png
+        └── nmos_dc_plot.png
 ```
 
-*The image filenames above are examples. Replace them with the actual filenames uploaded to the repository.*
+Once the screenshots are uploaded, add them to this README using:
+
+```markdown
+![NMOS SPICE Netlist](Screenshots/nmos_netlist.png)
+
+![Ngspice Terminal](Screenshots/ngspice_terminal.png)
+
+![NMOS DC Simulation Plot](Screenshots/nmos_dc_plot.png)
+```
+
+Replace the example filenames with the exact filenames in your repository.
 
 ---
 
-## 11. Important NMOS Equations – Quick Reference
+## 11. Key Learnings
 
-### Threshold Voltage with Body Effect
+Through this experiment, I learned:
 
-$$
-\boxed{
-V_T = V_{T0} + \gamma
-\left[
-\sqrt{2\phi_F+V_{SB}}
--
-\sqrt{2\phi_F}
-\right]
-}
-$$
-
-### Overdrive Voltage
-
-$$
-\boxed{
-V_{OV}=V_{GS}-V_T
-}
-$$
-
-### Transconductance Parameter
-
-$$
-\boxed{
-k_n=\mu_n C_{ox}\frac{W}{L}
-}
-$$
-
-### Cutoff Region
-
-$$
-\boxed{V_{GS}<V_T}
-$$
-
-$$
-\boxed{I_D\approx0}
-$$
-
-### Linear Region
-
-$$
-\boxed{
-0\leq V_{DS}<V_{GS}-V_T
-}
-$$
-
-### Linear Region Drain Current
-
-$$
-\boxed{
-I_D=k_n
-\left[
-(V_{GS}-V_T)V_{DS}
--
-\frac{V_{DS}^{2}}{2}
-\right]
-}
-$$
-
-### Small Drain Voltage Approximation
-
-$$
-\boxed{
-I_D\approx k_n(V_{GS}-V_T)V_{DS}
-}
-$$
-
-### ON Resistance
-
-$$
-\boxed{
-R_{ON}\approx
-\frac{1}{k_n(V_{GS}-V_T)}
-}
-$$
-
-### Saturation Boundary
-
-$$
-\boxed{
-V_{DS(sat)}=V_{GS}-V_T
-}
-$$
-
-### Saturation Region
-
-$$
-\boxed{
-V_{DS}\geq V_{GS}-V_T
-}
-$$
-
-### Saturation Drain Current
-
-$$
-\boxed{
-I_{D(sat)}
-=
-\frac{1}{2}k_n(V_{GS}-V_T)^2
-}
-$$
-
-### Channel-Length Modulation
-
-$$
-\boxed{
-I_D=
-\frac{1}{2}k_n(V_{GS}-V_T)^2
-(1+\lambda V_{DS})
-}
-$$
+- The basic structure and operation of an NMOS transistor.
+- The significance of threshold voltage in MOSFET operation.
+- How body bias affects threshold voltage.
+- The differences between cutoff, linear, and saturation regions.
+- The mathematical relationship between drain current and terminal voltages.
+- The purpose of SPICE simulation in circuit analysis.
+- How to use a SKY130 NMOS device model in an Ngspice netlist.
+- How to perform DC operating point and DC sweep analyses.
+- How to inspect and plot simulation results.
 
 ---
 
-## 12. Key Learnings
+## Conclusion
 
-Through this exercise, the following concepts were studied:
+Day 01 established the fundamentals of NMOS transistor operation and SPICE-based circuit simulation.
 
-- Understanding the structure and working principle of an NMOS transistor.
-- Understanding threshold voltage and inversion channel formation.
-- Studying the effect of body bias on threshold voltage.
-- Understanding cutoff, linear, and saturation operating regions.
-- Learning the mathematical equations governing NMOS drain current.
-- Understanding channel-length modulation.
-- Exploring the SKY130 PDK and its NMOS device model.
-- Writing and understanding a SPICE netlist.
-- Performing DC operating-point and nested DC sweep analysis.
-- Using Ngspice to inspect and plot transistor characteristics.
+The experiment connected MOSFET operating-region theory with a practical DC simulation using the SKY130 PDK and Ngspice.
+
+Understanding these fundamentals provides a foundation for further study of CMOS circuits, transistor-level design, and VLSI design methodologies.
 
 ---
 
-## 13. Conclusion
+**Tools Used:** Ngspice | SKY130 PDK | Ubuntu (WSL)
 
-Day 01 introduced CMOS fundamentals and NMOS transistor characteristics using the SKY130 Process Design Kit.
+**Repository:** CMOS_and_SPICE
 
-The exercise covered NMOS transistor structure, threshold voltage, body effect, operating regions, and drain current equations.
-
-A SKY130 NMOS device was configured using a SPICE netlist, and a nested DC sweep was defined using Ngspice to study its electrical behaviour.
-
-This exercise establishes the foundation for further learning in CMOS circuit design, transistor-level simulation, and standard-cell characterization.
-
----
-
-**Technology:** SKY130  
-**Device:** `sky130_fd_pr__nfet_01v8`  
-**Simulation Tool:** Ngspice  
-**Analysis:** DC Operating Point and DC Sweep  
-**Repository:** CMOS_and_SPICE  
-**Directory:** Day-01
+**Learning Track:** CMOS Fundamentals and SPICE Simulation
