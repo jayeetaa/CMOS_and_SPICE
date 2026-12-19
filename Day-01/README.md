@@ -474,30 +474,15 @@ Expected qualitative behaviour:
 
 ---
 
-## 10. Simulation Screenshots
 
-Add your actual Ngspice screenshots to the `Screenshots` folder.
+## 10. Simulation Results
 
-Suggested folder structure:
+The following screenshot shows the Ngspice simulation output for the NMOS circuit.
 
-```text
-CMOS_and_SPICE/
-│
-└── Day-01/
-    ├── README.md
-    ├── day1_nmos.spice
-    │
-    └── Screenshots/
-        ├── nmos_netlist.png
-        ├── ngspice_terminal.png
-        └── nmos_dc_plot.png
-```
-
-
-```markdown
-<img width="1917" height="1117" alt="Screenshot 2026-12-17 193537" src="https://github.com/user-attachments/assets/8f2b46d8-51e0-4035-a92b-8100d6f95a24" />
+<img width="1917" height="1117" alt="NMOS SPICE Simulation Output" src="https://github.com/user-attachments/assets/8f2b46d8-51e0-4035-a92b-8100d6f95a24" />
 
 ---
+
 
 ## 11. Key Learnings
 
