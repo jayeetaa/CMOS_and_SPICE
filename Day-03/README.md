@@ -474,57 +474,8 @@ V_{DD}-V_M-|V_{TP}|
 \right]
 $$
 
-### 7.4 Defining the Current Ratio
 
-Define the ratio \(R\) as:
-
-$$
-R=\frac{K_p|V_{DSAT,p}|}{K_nV_{DSAT,n}}
-$$
-
-Dividing both sides by \(K_nV_{DSAT,n}\):
-
-$$
-V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
-=
-R\left[
-V_{DD}-V_M-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
-\right]
-$$
-
-### 7.5 Expanding and Rearranging
-
-Expanding the right-hand side:
-
-$$
-V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
-=
-RV_{DD}-RV_M-R|V_{TP}|-\frac{R|V_{DSAT,p}|}{2}
-$$
-
-Collecting the \(V_M\) terms:
-
-$$
-V_M+RV_M
-=
-V_{TN}+\frac{V_{DSAT,n}}{2}
-+RV_{DD}-R|V_{TP}|-\frac{R|V_{DSAT,p}|}{2}
-$$
-
-Therefore:
-
-$$
-\boxed{
-V_M(1+R)
-=
-V_{TN}+\frac{V_{DSAT,n}}{2}
-+R\left[
-V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
-\right]
-}
-$$
-
-### 7.6 Final Switching Threshold Equation
+### 7.4 Final Switching Threshold Equation
 
 Dividing both sides by \(1+R\):
 
@@ -541,7 +492,7 @@ V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
 $$
 $$
 
-### 7.7 Symmetric Inverter Condition
+### 7.5 Symmetric Inverter Condition
 
 For balanced NMOS and PMOS drive strengths:
 
