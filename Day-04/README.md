@@ -69,22 +69,23 @@ $$
 
 The undefined region is not guaranteed to be interpreted correctly as either logic LOW or logic HIGH.
 
-## 4. Unity-Gain Points
+## 6. Effect of Transistor Sizing on Switching Threshold
 
-The slope of the CMOS inverter VTC is:
+The PMOS-to-NMOS sizing ratio influences the switching threshold voltage \(V_M\) and noise margins of a CMOS inverter.
 
-$$
-\frac{dV_{out}}{dV_{in}}
-$$
-
-The two unity-gain points are identified where the slope is approximately:
+The sizing ratio is expressed as:
 
 $$
-\boxed{\frac{dV_{out}}{dV_{in}}=-1}
+\boxed{
+\text{Sizing Ratio} =
+\frac{W_p/L_p}{W_n/L_n}
+}
 $$
 
-- The lower input-voltage unity-gain point determines \(V_{IL}\).
-- The higher input-voltage unity-gain point determines \(V_{IH}\).
+Where:
+
+- \(W_p\), \(L_p\): PMOS width and channel length.
+- \(W_n\), \(L_n\): NMOS width and channel length.
 
 These points define the boundaries of the valid input logic regions.
 
