@@ -199,10 +199,6 @@ The input voltage is swept from 0 V to 1.8 V with a step size of 0.01 V.
 
 The SPICE netlist contains the PMOS and NMOS transistor models, supply voltage, input voltage source, and load capacitance.
 
-**Simulation Netlist:**
-
-![CMOS Inverter DC Netlist](screenshots/1_day4_inv_dc_netlist_Wp1_Wn036.png)
-
 ### 7.5 Running the Simulation
 
 Open the netlist using NGSpice:
