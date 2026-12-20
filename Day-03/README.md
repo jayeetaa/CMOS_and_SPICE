@@ -503,12 +503,11 @@ Define the ratio \(R\) as:
 
 $$
 \boxed{
-R=\frac{K_p|V_{DSAT,p}|}
-{K_n V_{DSAT,n}}
+R=\frac{K_p|V_{DSAT,p}|}{K_nV_{DSAT,n}}
 }
 $$
 
-Dividing both sides by \(K_n V_{DSAT,n}\):
+Dividing both sides by \(K_nV_{DSAT,n}\):
 
 $$
 V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
@@ -524,29 +523,26 @@ $$
 Expanding the right-hand side:
 
 $$
-\begin{aligned}
 V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
-={}&RV_{DD}-RV_M-R|V_{TP}|
-\\
-&-\frac{R|V_{DSAT,p}|}{2}
-\end{aligned}
+=
+RV_{DD}-RV_M-R|V_{TP}|
+-\frac{R|V_{DSAT,p}|}{2}
 $$
 
 Collecting the \(V_M\) terms:
 
 $$
-\begin{aligned}
 V_M+RV_M
-={}&V_{TN}+\frac{V_{DSAT,n}}{2}
-\\
-&+RV_{DD}-R|V_{TP}|
+=
+V_{TN}+\frac{V_{DSAT,n}}{2}
++RV_{DD}-R|V_{TP}|
 -\frac{R|V_{DSAT,p}|}{2}
-\end{aligned}
 $$
 
 Therefore:
 
 $$
+\boxed{
 V_M(1+R)
 =
 V_{TN}+\frac{V_{DSAT,n}}{2}
@@ -554,6 +550,7 @@ V_{TN}+\frac{V_{DSAT,n}}{2}
 V_{DD}-|V_{TP}|
 -\frac{|V_{DSAT,p}|}{2}
 \right]
+}
 $$
 
 ### 7.6 Final Switching Threshold Equation
