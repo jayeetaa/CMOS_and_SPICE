@@ -35,7 +35,7 @@ An ideal CMOS inverter exhibits an instantaneous transition between logic HIGH a
 For an ideal symmetric inverter, the switching threshold is:
 
 $$
-V_M = \frac{V_{DD}}{2}
+\boxed{V_M = \frac{V_{DD}}{2}}
 $$
 
 In a practical CMOS inverter, the transition occurs over a finite input voltage range due to the non-ideal characteristics of MOS transistors.
@@ -61,33 +61,40 @@ The input voltage regions are:
 
 $$
 \begin{aligned}
-V_{in} &\leq V_{IL} &&\Rightarrow \text{Logic LOW} \\
-V_{IL} &< V_{in} < V_{IH} &&\Rightarrow \text{Undefined Region} \\
+V_{in} &\leq V_{IL} &&\Rightarrow \text{Logic LOW} \\[6pt]
+V_{IL} &< V_{in} < V_{IH} &&\Rightarrow \text{Undefined Region} \\[6pt]
 V_{in} &\geq V_{IH} &&\Rightarrow \text{Logic HIGH}
 \end{aligned}
 $$
 
 The undefined region is not guaranteed to be interpreted correctly as either logic LOW or logic HIGH.
 
-## 6. Effect of Transistor Sizing on Switching Threshold
+## 4. VTC Slope and Unity-Gain Points
 
-The PMOS-to-NMOS sizing ratio influences the switching threshold voltage \(V_M\) and noise margins of a CMOS inverter.
-
-The sizing ratio is expressed as:
+The slope of the Voltage Transfer Characteristic is expressed as:
 
 $$
 \boxed{
-\text{Sizing Ratio} =
-\frac{W_p/L_p}{W_n/L_n}
+\text{Slope} = \frac{dV_{out}}{dV_{in}}
 }
 $$
 
-Where:
+For a CMOS inverter, the slope is negative because the output voltage decreases as the input voltage increases.
 
-- \(W_p\), \(L_p\): PMOS width and channel length.
-- \(W_n\), \(L_n\): NMOS width and channel length.
+The two important points on the practical VTC are identified where the slope is approximately \(-1\).
 
-These points define the boundaries of the valid input logic regions.
+$$
+\boxed{
+\frac{dV_{out}}{dV_{in}} = -1
+}
+$$
+
+These are known as unity-gain points.
+
+- The lower-input unity-gain point identifies \(V_{IL}\).
+- The higher-input unity-gain point identifies \(V_{IH}\).
+
+These points define the boundaries of the guaranteed input logic regions.
 
 ## 5. Noise Margin Analysis
 
@@ -98,7 +105,9 @@ Noise margin represents the maximum voltage disturbance that a digital signal ca
 Noise Margin High represents the noise tolerance of a logic HIGH signal.
 
 $$
-\boxed{NM_H = V_{OH} - V_{IH}}
+\boxed{
+NM_H = V_{OH} - V_{IH}
+}
 $$
 
 ### 5.2 Noise Margin Low (NML)
@@ -106,7 +115,9 @@ $$
 Noise Margin Low represents the noise tolerance of a logic LOW signal.
 
 $$
-\boxed{NM_L = V_{IL} - V_{OL}}
+\boxed{
+NM_L = V_{IL} - V_{OL}
+}
 $$
 
 A larger noise margin indicates better tolerance against unwanted voltage disturbances.
@@ -120,20 +131,22 @@ A larger noise margin indicates better tolerance against unwanted voltage distur
 
 ## 6. Effect of Transistor Sizing on Switching Threshold
 
-The PMOS-to-NMOS sizing ratio influences the switching threshold voltage (\(V_M\)) and noise margins of a CMOS inverter.
+The PMOS-to-NMOS sizing ratio influences the switching threshold voltage \(V_M\) and noise margins of a CMOS inverter.
 
-The sizing ratio is expressed as:
+For transistors with different channel lengths, the effective sizing ratio can be expressed as:
 
 $$
+\boxed{
 \text{Sizing Ratio}
 =
 \frac{W_p/L_p}{W_n/L_n}
+}
 $$
 
 Where:
 
-- \(W_p\), \(L_p\): PMOS width and channel length.
-- \(W_n\), \(L_n\): NMOS width and channel length.
+- \(W_p\) and \(L_p\) represent the PMOS width and channel length.
+- \(W_n\) and \(L_n\) represent the NMOS width and channel length.
 
 Increasing PMOS width relative to NMOS width strengthens the pull-up network and generally shifts the switching threshold towards a higher input voltage.
 
@@ -222,7 +235,8 @@ The simulation produces the Voltage Transfer Characteristic of the CMOS inverter
 The VTC illustrates the relationship between the input and output voltages.
 
 **Simulation Result: VTC Plot**
-<img width="1917" height="1198" alt="Screenshot 2026-12-20 214852" src="https://github.com/user-attachments/assets/f900a440-5ee9-475a-a04b-d473de27c0ef" />
+
+<img width="1917" height="1198" alt="CMOS Inverter VTC Plot" src="https://github.com/user-attachments/assets/f900a440-5ee9-475a-a04b-d473de27c0ef" />
 
 ### Observations
 
@@ -243,7 +257,8 @@ Cursor measurements were captured from the simulated VTC to examine two points i
 | Point 2 | 0.989362 | 0.0927273 |
 
 **Simulation Result: Cursor Measurements**
-<img width="1915" height="1056" alt="Screenshot 2026-12-20 215611" src="https://github.com/user-attachments/assets/09b10ea5-6af0-4c88-8b07-9ca9153dc377" />
+
+<img width="1915" height="1056" alt="CMOS Inverter VTC Cursor Measurements" src="https://github.com/user-attachments/assets/09b10ea5-6af0-4c88-8b07-9ca9153dc377" />
 
 **Important:** These values are recorded cursor coordinates, not independently verified \(V_{IL}\) and \(V_{IH}\) values. The derivative of the VTC must be checked to confirm the unity-gain condition before identifying the actual noise-margin voltage limits.
 
@@ -252,7 +267,7 @@ Cursor measurements were captured from the simulated VTC to examine two points i
 - Understood ideal and practical CMOS inverter characteristics.
 - Studied Voltage Transfer Characteristics.
 - Learned the significance of \(V_{IL}\), \(V_{IH}\), \(V_{OL}\), and \(V_{OH}\).
-- Understood unity-gain points and the slope condition of -1.
+- Understood unity-gain points and the slope condition of \(-1\).
 - Learned Noise Margin High and Noise Margin Low calculations.
 - Analysed the undefined input voltage region.
 - Studied the influence of transistor sizing on switching threshold and noise margins.
