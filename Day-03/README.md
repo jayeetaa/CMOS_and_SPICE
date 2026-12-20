@@ -1214,6 +1214,9 @@ A suitable PMOS-to-NMOS sizing ratio helps achieve balanced switching characteri
 | Estimated \(t_{pHL}\) | ≈ 290 ps |
 | Estimated \(t_{pLH}\) | ≈ 340 ps |
 | Estimated average delay | ≈ 315 ps |
+<img width="1917" height="1150" alt="Screenshot 2026-12-19 075309" src="https://github.com/user-attachments/assets/345f5615-1d92-4f20-aa43-982443bdce94" />
+<img width="1917" height="1165" alt="Screenshot 2026-12-19 080209" src="https://github.com/user-attachments/assets/2f156d6a-8031-4d43-8a17-d8a0dbbbc073" />
+
 
 ### 13.2 Key Learnings
 
