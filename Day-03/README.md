@@ -476,26 +476,6 @@ $$
 
 ### 7.4 Defining the Current Ratio
 
-From the current balance condition:
-
-$$
-I_{D,n}=|I_{D,p}|
-$$
-
-Substituting the NMOS and PMOS current expressions:
-
-$$
-K_nV_{DSAT,n}
-\left[
-V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
-\right]
-=
-K_p|V_{DSAT,p}|
-\left[
-V_{DD}-V_M-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
-\right]
-$$
-
 Define the ratio \(R\) as:
 
 $$
@@ -527,7 +507,8 @@ Collecting the \(V_M\) terms:
 $$
 V_M+RV_M
 =
-V_{TN}+\frac{V_{DSAT,n}}{2}+RV_{DD}-R|V_{TP}|-\frac{R|V_{DSAT,p}|}{2}
+V_{TN}+\frac{V_{DSAT,n}}{2}
++RV_{DD}-R|V_{TP}|-\frac{R|V_{DSAT,p}|}{2}
 $$
 
 Therefore:
