@@ -122,19 +122,6 @@ A larger noise margin indicates better tolerance to noise in the corresponding l
 
 The switching behaviour of a CMOS inverter depends on the relative strengths of its PMOS and NMOS transistors.
 
-The effective transistor sizing ratio is:
-
-$$
-\text{Sizing Ratio}
-=
-\frac{W_p/L_p}{W_n/L_n}
-$$
-
-Where:
-
-- \(W_p\), \(L_p\): PMOS width and channel length.
-- \(W_n\), \(L_n\): NMOS width and channel length.
-
 Increasing the PMOS width relative to the NMOS width strengthens the pull-up network. This generally shifts the inverter switching threshold towards a higher input voltage.
 
 ### Theoretical Comparison
