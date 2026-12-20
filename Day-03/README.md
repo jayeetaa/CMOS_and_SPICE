@@ -12,57 +12,52 @@
 ## Table of Contents
 
 1. [Introduction](#1-introduction)
-2. [MOSFET as a Switch and CMOS Inverter Operation](#2-mosfet-as-a-switch-and-cmos-inverter-operation)
-3. [Voltage Transfer Characteristics](#3-voltage-transfer-characteristics-vtc)
-4. [CMOS Inverter Operating Regions](#4-cmos-inverter-operating-regions)
-5. [SPICE Deck and Simulation Setup](#5-spice-deck-and-simulation-setup)
-6. [Static Behaviour and Switching Threshold](#6-static-behaviour-and-switching-threshold)
-7. [Analytical Derivation of Switching Threshold](#7-analytical-derivation-of-switching-threshold)
-8. [Effect of Transistor Sizing](#8-effect-of-transistor-sizing)
-9. [Lab 1 – DC Analysis Using SKY130](#9-lab-1--dc-analysis-using-sky130)
-10. [Dynamic Behaviour of CMOS Inverter](#10-dynamic-behaviour-of-cmos-inverter)
-11. [Lab 2 – Transient Analysis Using SKY130](#11-lab-2--transient-analysis-using-sky130)
-12. [Rise Time, Fall Time and Propagation Delay](#12-rise-time-fall-time-and-propagation-delay)
-13. [Results and Conclusion](#13-results-and-conclusion)
+2. [MOSFET as a Switch and CMOS Inverter](#2-mosfet-as-a-switch-and-cmos-inverter)
+3. [Voltage Transfer Characteristics and Operating Regions](#3-voltage-transfer-characteristics-and-operating-regions)
+4. [Switching Threshold](#4-switching-threshold)
+5. [Effect of Transistor Sizing](#5-effect-of-transistor-sizing)
+6. [SPICE Setup and SKY130 Configuration](#6-spice-setup-and-sky130-configuration)
+7. [Lab 1 – DC Analysis Using SKY130](#7-lab-1--dc-analysis-using-sky130)
+8. [Dynamic Behaviour and Lab 2 – Transient Analysis](#8-dynamic-behaviour-and-lab-2--transient-analysis)
+9. [Rise Time, Fall Time and Propagation Delay](#9-rise-time-fall-time-and-propagation-delay)
+10. [Results, Conclusion and References](#10-results-conclusion-and-references)
 
 ---
 
 ## 1. Introduction
 
-A CMOS inverter is one of the fundamental building blocks of digital integrated circuits. It consists of complementary NMOS and PMOS transistors connected in such a way that the output logic level is the inverse of the input.
+A CMOS inverter is one of the fundamental building blocks of digital integrated circuits. It consists of complementary NMOS and PMOS transistors connected to produce an output that is the logical inverse of the input.
 
-Day 03 focuses on understanding the **static and dynamic characteristics of a CMOS inverter** using theoretical analysis and SPICE simulations.
+Day 03 focuses on understanding the **static and dynamic characteristics of a CMOS inverter** through theoretical analysis and SPICE simulations using the SKY130 PDK.
 
 ### Objectives
 
 - Understand NMOS and PMOS switching behaviour.
-- Study CMOS inverter operation.
-- Analyse the Voltage Transfer Characteristic (VTC).
-- Understand the five operating regions of a CMOS inverter.
-- Derive the inverter switching threshold.
-- Study the influence of transistor sizing.
-- Perform DC and transient simulations using the SKY130 PDK.
-- Understand rise time, fall time and propagation delay.
-- Relate inverter sizing to clock buffer design.
+- Study CMOS inverter operation and its Voltage Transfer Characteristic (VTC).
+- Understand the operating regions of a CMOS inverter.
+- Study the switching threshold and transistor sizing.
+- Perform DC and transient simulations using Ngspice.
+- Analyse rise time, fall time and propagation delay.
+- Understand the relationship between inverter sizing and clock buffer design.
 
 ---
 
-## 2. MOSFET as a Switch and CMOS Inverter Operation
+## 2. MOSFET as a Switch and CMOS Inverter
 
-A MOSFET can be treated as a voltage-controlled switch. Its switching state depends on the voltage between its gate and source terminals.
+A MOSFET acts as a voltage-controlled switch. Its switching state depends on the voltage applied between its gate and source terminals.
 
 ### 2.1 NMOS Transistor
 
-The NMOS turns ON when its gate-to-source voltage exceeds its threshold voltage.
+The NMOS turns ON when:
 
 $$
-V_{GS} > V_{TN}
+V_{GS}>V_{TN}
 $$
 
-The NMOS remains OFF when:
+It remains OFF when:
 
 $$
-V_{GS} < V_{TN}
+V_{GS}<V_{TN}
 $$
 
 - **ON:** Provides a conducting path between drain and source.
@@ -70,57 +65,42 @@ $$
 
 ### 2.2 PMOS Transistor
 
-The PMOS turns ON when the source-to-gate voltage exceeds the magnitude of its threshold voltage.
+The PMOS turns ON when:
 
 $$
-V_{SG} > |V_{TP}|
+V_{SG}>|V_{TP}|
 $$
 
-The PMOS remains OFF when:
+It remains OFF when:
 
 $$
-V_{SG} < |V_{TP}|
+V_{SG}<|V_{TP}|
 $$
 
-### 2.3 NMOS and PMOS Comparison
+### 2.3 CMOS Inverter Structure
 
-| Parameter | NMOS | PMOS |
-|---|---|---|
-| Channel carriers | Electrons | Holes |
-| ON condition | HIGH input | LOW input |
-| OFF condition | LOW input | HIGH input |
-| Network | Pull-down | Pull-up |
-| Carrier mobility | Higher | Lower |
-| Strong logic level | Logic 0 | Logic 1 |
-
-### 2.4 CMOS Inverter Structure
-
-A CMOS inverter consists of one PMOS transistor and one NMOS transistor.
+A CMOS inverter consists of one PMOS and one NMOS transistor.
 
 - PMOS source and bulk are connected to \(V_{DD}\).
 - NMOS source and bulk are connected to ground.
 - Both gate terminals are connected to the input.
 - Both drain terminals are connected to the output.
-- A load capacitance can be connected between the output and ground.
+- A load capacitance can be connected between output and ground.
 
 ### Inverter Operation
 
 **Case 1 – Input LOW**
 
-When the input is LOW:
-
 - PMOS turns ON.
 - NMOS turns OFF.
-- The load capacitance charges through the PMOS.
+- The output capacitance charges through the PMOS.
 - Output becomes HIGH.
 
 **Case 2 – Input HIGH**
 
-When the input is HIGH:
-
 - PMOS turns OFF.
 - NMOS turns ON.
-- The load capacitance discharges through the NMOS.
+- The output capacitance discharges through the NMOS.
 - Output becomes LOW.
 
 ### Truth Table
@@ -130,20 +110,20 @@ When the input is HIGH:
 | 0 | ON | OFF | 1 |
 | 1 | OFF | ON | 0 |
 
-Therefore, the CMOS inverter performs the logical NOT operation.
+Therefore, the CMOS inverter performs the logical NOT operation:
 
 $$
-Y = \overline{A}
+Y=\overline{A}
 $$
 
 ---
 
-## 3. Voltage Transfer Characteristics (VTC)
+## 3. Voltage Transfer Characteristics and Operating Regions
 
-The Voltage Transfer Characteristic represents the relationship between the input voltage and output voltage of a CMOS inverter.
+The Voltage Transfer Characteristic (VTC) represents the relationship between the input and output voltages of a CMOS inverter.
 
 $$
-V_{out} = f(V_{in})
+V_{out}=f(V_{in})
 $$
 
 The VTC is obtained by sweeping the input voltage from 0 V to \(V_{DD}\) and recording the corresponding output voltage.
@@ -152,50 +132,35 @@ As the input voltage increases, the output voltage decreases.
 
 ### 3.1 Terminal Voltage Relationships
 
-For the NMOS, the source is connected to ground.
+For the NMOS:
 
 $$
-V_{GS,n} = V_{in}
-$$
-
-$$
-V_{DS,n} = V_{out}
-$$
-
-For the PMOS, the source is connected to \(V_{DD}\).
-
-$$
-V_{SG,p} = V_{DD} - V_{in}
+V_{GS,n}=V_{in}
 $$
 
 $$
-V_{SD,p} = V_{DD} - V_{out}
+V_{DS,n}=V_{out}
 $$
 
-### 3.2 VTC Construction
+For the PMOS:
 
-The VTC can be constructed by analysing the NMOS and PMOS drain currents for different input voltages.
+$$
+V_{SG,p}=V_{DD}-V_{in}
+$$
+
+$$
+V_{SD,p}=V_{DD}-V_{out}
+$$
 
 At steady state, the current magnitudes through both transistors are equal:
 
 $$
-I_{D,n} = |I_{D,p}|
+I_{D,n}=|I_{D,p}|
 $$
 
-The corresponding output voltage is obtained for each input voltage. Plotting these input-output pairs produces the VTC curve.
+### 3.2 CMOS Inverter Operating Regions
 
-### Important VTC Characteristics
-
-- Output remains HIGH for a LOW input.
-- Output remains LOW for a HIGH input.
-- A steep transition occurs in the switching region.
-- The switching threshold is determined by the relative drive strengths of NMOS and PMOS.
-
----
-
-## 4. CMOS Inverter Operating Regions
-
-A CMOS inverter operates through five regions depending on the input and output voltages.
+A CMOS inverter operates through five regions depending on its input and output voltages.
 
 | Region | NMOS | PMOS | Output Behaviour |
 |---|---|---|---|
@@ -205,45 +170,161 @@ A CMOS inverter operates through five regions depending on the input and output 
 | 4 | Linear | Saturation | Output approaches LOW |
 | 5 | Linear | Cutoff | Output LOW |
 
-### Region 1 – NMOS Cutoff, PMOS Linear
+**Important observations:**
 
-- NMOS is OFF.
-- PMOS is ON.
-- Output is approximately equal to \(V_{DD}\).
-
-### Region 2 – NMOS Saturation, PMOS Linear
-
-- NMOS starts conducting.
-- PMOS continues conducting.
-- Output voltage starts decreasing.
-
-### Region 3 – Both Transistors in Saturation
-
-- Both transistors conduct.
-- Their drain currents balance at the output.
-- A small change in input produces a large change in output.
-
-This is the important region for switching-threshold analysis.
-
-### Region 4 – NMOS Linear, PMOS Saturation
-
-- NMOS provides a strong pull-down path.
-- PMOS remains in saturation.
-- Output approaches ground.
-
-### Region 5 – NMOS Linear, PMOS Cutoff
-
-- NMOS is ON.
-- PMOS is OFF.
-- Output is approximately zero.
+- Region 1: NMOS is OFF and PMOS pulls the output HIGH.
+- Region 2: NMOS starts conducting and the output begins decreasing.
+- Region 3: Both transistors conduct in saturation, producing the steep transition.
+- Region 4: NMOS provides the pull-down path as the output approaches ground.
+- Region 5: PMOS is OFF and NMOS pulls the output LOW.
 
 ---
 
-## 5. SPICE Deck and Simulation Setup
+## 4. Switching Threshold
+
+The switching threshold \(V_M\) is the input voltage at which the input and output voltages are equal.
+
+$$
+\boxed{V_{in}=V_{out}=V_M}
+$$
+
+It can be identified graphically from the intersection of the VTC curve and the reference line:
+
+$$
+V_{out}=V_{in}
+$$
+
+At the switching point, both transistors conduct and their drain-current magnitudes balance:
+
+$$
+I_{D,n}=|I_{D,p}|
+$$
+
+For an ideal symmetric inverter, the switching threshold is approximately half the supply voltage:
+
+$$
+\boxed{V_M=\frac{V_{DD}}{2}}
+$$
+
+For a 2.5 V supply:
+
+$$
+V_M=\frac{2.5}{2}=1.25\text{ V}
+$$
+
+For a 1.8 V supply:
+
+$$
+V_M=\frac{1.8}{2}=0.9\text{ V}
+$$
+
+### Threshold Voltage vs Switching Threshold
+
+| Parameter | MOSFET Threshold Voltage | Inverter Switching Threshold |
+|---|---|---|
+| Symbol | \(V_T\) | \(V_M\) |
+| Applies to | Individual MOSFET | CMOS inverter |
+| Meaning | Voltage associated with channel formation | Input voltage at which input equals output |
+| Depends on | Device and process parameters | Relative NMOS and PMOS drive strengths |
+| Obtained from | \(I_D\)-\(V_{GS}\) characteristics | VTC curve |
+
+---
+
+## 5. Effect of Transistor Sizing
+
+The relative dimensions of NMOS and PMOS transistors influence their drive strengths, switching threshold and propagation delays.
+
+### 5.1 Transistor Aspect Ratio
+
+The aspect ratio is defined as:
+
+$$
+\boxed{\text{Aspect Ratio}=\frac{W}{L}}
+$$
+
+Where:
+
+- \(W\) = Transistor channel width.
+- \(L\) = Transistor channel length.
+
+The transistor gain factors are:
+
+$$
+K_n=\mu_n C_{ox}\frac{W_n}{L_n}
+$$
+
+$$
+K_p=\mu_p C_{ox}\frac{W_p}{L_p}
+$$
+
+Since electron mobility is generally greater than hole mobility:
+
+$$
+\mu_n>\mu_p
+$$
+
+For equal transistor dimensions, the NMOS generally has stronger drive capability than the PMOS.
+
+### 5.2 Why Is the PMOS Made Wider?
+
+To compensate for lower hole mobility, the PMOS is often designed with a larger width.
+
+For approximately balanced drive strengths:
+
+$$
+\mu_n\frac{W_n}{L_n}
+\approx
+\mu_p\frac{W_p}{L_p}
+$$
+
+For equal channel lengths:
+
+$$
+\boxed{
+\frac{W_p}{W_n}\approx\frac{\mu_n}{\mu_p}
+}
+$$
+
+The actual ratio depends on the technology, transistor models and design requirements.
+
+### 5.3 Effect of Transistor Width
+
+| Increasing Width | Main Effect |
+|---|---|
+| PMOS width | Stronger pull-up, faster charging and higher switching threshold |
+| NMOS width | Stronger pull-down, faster discharging and lower switching threshold |
+
+Increasing transistor width indefinitely is not ideal because it increases area, gate capacitance, diffusion capacitance and the load seen by the previous stage.
+
+### 5.4 Lecture Sizing Comparison – 2.5 V Reference
+
+The following configurations illustrate how increasing PMOS width changes switching characteristics.
+
+| Parameter | Equal Widths | PMOS 2.5× Wider |
+|---|---:|---:|
+| Supply voltage | 2.5 V | 2.5 V |
+| NMOS width | 0.375 µm | 0.375 µm |
+| PMOS width | 0.375 µm | 0.9375 µm |
+| Channel length | 0.25 µm | 0.25 µm |
+| NMOS W/L | 1.5 | 1.5 |
+| PMOS W/L | 1.5 | 3.75 |
+| Switching threshold | ≈ 0.98 V | ≈ 1.2 V |
+
+The supply midpoint is:
+
+$$
+V_M=\frac{2.5}{2}=1.25\text{ V}
+$$
+
+Increasing PMOS width strengthens the pull-up network and moves the switching threshold closer to the supply midpoint in this comparison.
+
+---
+
+## 6. SPICE Setup and SKY130 Configuration
 
 A SPICE deck is a text file containing circuit connections, transistor models, component values, voltage sources and simulation commands.
 
-### 5.1 Including the SKY130 Library
+### 6.1 Including the SKY130 Library
 
 The typical-typical process corner is selected using:
 
@@ -251,7 +332,7 @@ The typical-typical process corner is selected using:
 .lib "sky130_fd_pr/models/sky130.lib.spice" tt
 ```
 
-### 5.2 Transistor Terminal Order
+### 6.2 Transistor Terminal Order
 
 The SKY130 transistor subcircuit terminal order is:
 
@@ -269,7 +350,7 @@ NMOS instance:
 XM2 out in 0 0 sky130_fd_pr__nfet_01v8 w=0.36 l=0.15
 ```
 
-### 5.3 Load Capacitance
+### 6.3 Load Capacitance
 
 ```spice
 Cload out 0 50f
@@ -279,7 +360,7 @@ The load capacitance represents the capacitive load at the inverter output, incl
 
 It affects the time required for the output to charge and discharge.
 
-### 5.4 Simulation Flow
+### 6.4 Simulation Flow
 
 ```text
 Circuit Design
@@ -308,337 +389,20 @@ Result Analysis
 | `source <file>` | Load a netlist |
 | `run` | Execute simulation |
 | `setplot` | List available datasets |
-| `setplot dc1` | Select DC dataset |
-| `setplot tran1` | Select transient dataset |
 | `display` | List available vectors |
-| `plot out vs in` | Plot VTC |
+| `plot v(out) vs v(in)` | Plot VTC |
 | `plot v(out) v(in)` | Plot transient waveforms |
 | `quit` | Exit simulator |
 
 ---
 
-## 6. Static Behaviour and Switching Threshold
-
-Static analysis studies the steady-state characteristics of a CMOS inverter.
-
-Important parameters include switching threshold, output voltage levels, voltage gain and transistor sizing.
-
-### 6.1 Switching Threshold
-
-The switching threshold \(V_M\) is the input voltage at which the input and output voltages are equal.
-
-$$
-\boxed{V_{in} = V_{out} = V_M}
-$$
-
-It can be identified graphically from the intersection of the VTC curve and the reference line:
-
-$$
-V_{out} = V_{in}
-$$
-
-For a symmetric inverter, the ideal switching threshold is approximately half the supply voltage.
-
-$$
-V_M = \frac{V_{DD}}{2}
-$$
-
-For a 2.5 V supply:
-
-$$
-V_M = \frac{2.5}{2} = 1.25\text{ V}
-$$
-
-For a 1.8 V supply:
-
-$$
-V_M = \frac{1.8}{2} = 0.9\text{ V}
-$$
-
-### 6.2 Threshold Voltage vs Switching Threshold
-
-| Parameter | MOSFET Threshold Voltage | Inverter Switching Threshold |
-|---|---|---|
-| Symbol | \(V_T\) | \(V_M\) |
-| Applies to | Individual MOSFET | CMOS inverter |
-| Meaning | Voltage associated with channel formation | Input voltage at which input equals output |
-| Depends on | Device and process parameters | Relative NMOS and PMOS strengths |
-| Obtained from | \(I_D\)-\(V_{GS}\) characteristics | VTC curve |
-
-### 6.3 Current at the Switching Threshold
-
-At the switching threshold, both transistors conduct and establish a direct current path between the supply and ground.
-
-The current balance is:
-
-$$
-I_{D,n} = |I_{D,p}|
-$$
-
-This produces short-circuit current while the inverter is switching. If the input is held near the switching threshold, both transistors may continue conducting and consume static power.
-
----
-
-## 7. Analytical Derivation of Switching Threshold
-
-The switching threshold can be derived by equating the drain-current magnitudes of the NMOS and PMOS transistors.
-
-At the switching point:
-
-$$
-V_{in}=V_{out}=V_M
-$$
-
-Under DC steady-state conditions, the load capacitor draws no current.
-
-Therefore, the current balance condition is:
-
-$$
-I_{D,n}=|I_{D,p}|
-$$
-
-### 7.1 Velocity-Saturation Current Model
-
-Using the simplified velocity-saturation model and neglecting channel-length modulation:
-
-$$
-I_D=\mu C_{ox}\frac{W}{L}
-\left[
-(V_{GS}-V_T)V_{DSAT}
--\frac{V_{DSAT}^{2}}{2}
-\right]
-$$
-
-Define the NMOS and PMOS gain factors:
-
-$$
-K_n=\mu_n C_{ox}\frac{W_n}{L_n}
-$$
-
-$$
-K_p=\mu_p C_{ox}\frac{W_p}{L_p}
-$$
-
-### 7.2 NMOS Drain Current
-
-At the switching threshold:
-
-$$
-V_{GS,n}=V_M
-$$
-
-Therefore, the NMOS drain current is:
-
-$$
-I_{D,n}=K_n
-\left[
-(V_M-V_{TN})V_{DSAT,n}
--\frac{V_{DSAT,n}^{2}}{2}
-\right]
-$$
-
-Taking \(V_{DSAT,n}\) as a positive magnitude:
-
-$$
-I_{D,n}=K_n V_{DSAT,n}
-\left[
-V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
-\right]
-$$
-
-### 7.3 PMOS Drain Current Magnitude
-
-For the PMOS:
-
-$$
-V_{SG,p}=V_{DD}-V_M
-$$
-
-Using positive magnitudes for the PMOS threshold voltage and saturation voltage:
-
-$$
-|I_{D,p}|=K_p
-\left[
-(V_{DD}-V_M-|V_{TP}|)|V_{DSAT,p}|
--\frac{|V_{DSAT,p}|^2}{2}
-\right]
-$$
-
-Rearranging:
-
-$$
-|I_{D,p}|=K_p|V_{DSAT,p}|
-\left[
-V_{DD}-V_M-|V_{TP}|
--\frac{|V_{DSAT,p}|}{2}
-\right]
-$$
-
-
-### 7.4 Final Switching Threshold Equation
-
-Dividing both sides by \(1+R\):
-
-$$
-\boxed{
-V_M=
-\frac{
-V_{TN}+\frac{V_{DSAT,n}}{2}
-+R\left[
-V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
-\right]
-}{1+R}
-}
-$$
-$$
-
-### 7.5 Symmetric Inverter Condition
-
-For balanced NMOS and PMOS drive strengths:
-
-$$
-R=1
-$$
-
-Substituting \(R=1\) into the simplified switching-threshold equation:
-
-$$
-V_M=\frac{1\times V_{DD}}{1+1}
-$$
-
-Therefore:
-
-$$
-\boxed{V_M=\frac{V_{DD}}{2}}
-$$
-
-This represents the ideal midpoint switching condition.
-
-**Note:** This derivation uses a simplified velocity-saturation current model. It should not be mixed with the long-channel square-law model, which produces a different switching-threshold expression.
----
-
-## 8. Effect of Transistor Sizing
-
-The relative dimensions of NMOS and PMOS transistors influence their drive strengths, switching threshold and propagation delays.
-
-### 8.1 Transistor Aspect Ratio
-
-The aspect ratio is defined as:
-
-$$
-\boxed{\text{Aspect Ratio} = \frac{W}{L}}
-$$
-
-Where:
-
-- \(W\) = Transistor channel width.
-- \(L\) = Transistor channel length.
-
-The transistor gain factors are:
-
-$$
-K_n = \mu_n C_{ox}\frac{W_n}{L_n}
-$$
-
-$$
-K_p = \mu_p C_{ox}\frac{W_p}{L_p}
-$$
-
-Since electron mobility is generally greater than hole mobility:
-
-$$
-\mu_n > \mu_p
-$$
-
-For equal transistor dimensions, the NMOS generally has stronger drive capability than the PMOS.
-
-### 8.2 Why Is the PMOS Made Wider?
-
-To compensate for the lower hole mobility, the PMOS is often designed with a larger width.
-
-For approximately balanced drive strengths:
-
-$$
-\mu_n\frac{W_n}{L_n}
-\approx
-\mu_p\frac{W_p}{L_p}
-$$
-
-For equal channel lengths:
-
-$$
-\boxed{
-\frac{W_p}{W_n}
-\approx
-\frac{\mu_n}{\mu_p}
-}
-$$
-
-The actual ratio depends on the technology, transistor models and design requirements.
-
-### 8.3 Effect of Increasing PMOS Width
-
-- Increases PMOS pull-up strength.
-- Improves output charging capability.
-- Reduces output rising delay.
-- Moves the switching threshold towards a higher input voltage.
-- May increase loading on the preceding logic stage.
-
-### 8.4 Effect of Increasing NMOS Width
-
-- Increases NMOS pull-down strength.
-- Improves output discharging capability.
-- Reduces output falling delay.
-- Moves the switching threshold towards a lower input voltage.
-
-### 8.5 Lecture Sizing Comparison – 2.5 V Reference
-
-The following configurations illustrate how increasing PMOS width changes the switching characteristics.
-
-| Parameter | Equal Widths | PMOS 2.5× Wider |
-|---|---:|---:|
-| Supply voltage | 2.5 V | 2.5 V |
-| NMOS width | 0.375 µm | 0.375 µm |
-| PMOS width | 0.375 µm | 0.9375 µm |
-| Channel length | 0.25 µm | 0.25 µm |
-| NMOS W/L | 1.5 | 1.5 |
-| PMOS W/L | 1.5 | 3.75 |
-| Switching threshold | ≈ 0.98 V | ≈ 1.2 V |
-
-The supply midpoint is:
-
-$$
-V_M = \frac{2.5}{2}=1.25\text{ V}
-$$
-
-Increasing the PMOS width strengthens the pull-up network and moves the switching threshold closer to the supply midpoint.
-
-### 8.6 Other PMOS Width Ratios
-
-For a fixed NMOS width of 0.375 µm and channel length of 0.25 µm:
-
-| PMOS Ratio | NMOS W/L | PMOS W/L |
-|---|---:|---:|
-| 1× | 1.5 | 1.5 |
-| 2× | 1.5 | 3.0 |
-| 2.5× | 1.5 | 3.75 |
-| 3× | 1.5 | 4.5 |
-| 4× | 1.5 | 6.0 |
-| 5× | 1.5 | 7.5 |
-
-Increasing PMOS width indefinitely is not ideal because it increases transistor area, gate capacitance, diffusion capacitance and the load seen by the previous stage.
-
-The final sizing ratio must balance power, performance and area.
-
----
-
-## 9. Lab 1 – DC Analysis Using SKY130
+## 7. Lab 1 – DC Analysis Using SKY130
 
 ### Objective
 
 To simulate the DC Voltage Transfer Characteristic of a CMOS inverter using the SKY130 PDK and determine its approximate switching threshold.
 
-### 9.1 Simulation Parameters
+### 7.1 Simulation Parameters
 
 | Parameter | Value |
 |---|---|
@@ -652,18 +416,18 @@ To simulate the DC Voltage Transfer Characteristic of a CMOS inverter using the 
 | Channel length | 0.15 µm |
 | Load capacitance | 50 fF |
 
-### 9.2 Aspect Ratio Calculation
+### 7.2 Aspect Ratio Calculation
 
 For the NMOS:
 
 $$
-\frac{W_n}{L_n} = \frac{0.36}{0.15}=2.4
+\frac{W_n}{L_n}=\frac{0.36}{0.15}=2.4
 $$
 
 For the PMOS:
 
 $$
-\frac{W_p}{L_p} = \frac{0.84}{0.15}=5.6
+\frac{W_p}{L_p}=\frac{0.84}{0.15}=5.6
 $$
 
 PMOS-to-NMOS width ratio:
@@ -672,7 +436,7 @@ $$
 \frac{W_p}{W_n}=\frac{0.84}{0.36}\approx2.33
 $$
 
-### 9.3 DC Simulation Netlist
+### 7.3 DC Simulation Netlist
 
 **File:** `spice/inverter_dc.spice`
 
@@ -711,35 +475,29 @@ plot v(out) vs v(in)
 .end
 ```
 
-### 9.4 Run the Simulation
+### 7.4 Run the Simulation
 
 ```bash
 ngspice spice/inverter_dc.spice
 ```
 
-DC sweep command:
-
-```spice
-.dc Vin 0 1.8 0.01
-```
-
 The input voltage is swept from 0 V to 1.8 V in 0.01 V increments.
 
-The number of sweep points is:
+Number of sweep points:
 
 $$
-N = \frac{1.8-0}{0.01}+1
+N=\frac{1.8-0}{0.01}+1
 $$
 
 $$
 \boxed{N=181\text{ points}}
 $$
 
-### 9.5 Simulation Result and Observations
+### 7.5 Simulation Result and Observations
 
 The DC simulation produces the CMOS inverter VTC.
 
-**Expected observations:**
+**Observations:**
 
 - At LOW input, the output remains near 1.8 V.
 - As the input increases, the output begins to decrease.
@@ -761,113 +519,92 @@ Approximate values observed from the waveform:
 
 *Values are approximate readings from the simulation waveform.*
 
-### 9.6 Extracting the Switching Threshold
-
 The switching threshold occurs where:
 
 $$
 V_{out}=V_{in}
 $$
 
-The ideal supply midpoint is:
+Ideal supply midpoint:
 
 $$
 V_{M,\text{ideal}}=\frac{1.8}{2}=0.9\text{ V}
 $$
 
-The approximate switching threshold observed in the simulation is:
+Approximate switching threshold observed in the simulation:
 
 $$
-V_M\approx0.88\text{ V}
+\boxed{V_M\approx0.88\text{ V}}
 $$
 
 Difference from the ideal midpoint:
 
 $$
-\Delta V_M=0.90-0.88
+\Delta V_M=0.90-0.88=0.02\text{ V}
 $$
 
 $$
 \boxed{\Delta V_M\approx20\text{ mV}}
 $$
 
-### Ngspice Measurement
-
-```spice
-setplot dc1
-let diffio = v(out)-v(in)
-meas dc vm find v(in) when diffio=0 cross=1
-```
-
-### Observations
-
-- The inverter produces complementary logic levels.
-- Output HIGH is approximately 1.8 V.
-- Output LOW is approximately 0 V.
-- The VTC shows a steep transition region.
-- The switching threshold is close to the supply midpoint.
-
 ---
 
-## 10. Dynamic Behaviour of CMOS Inverter
+## 8. Dynamic Behaviour and Lab 2 – Transient Analysis
 
 Dynamic behaviour describes how the output voltage changes when the input voltage varies with time.
 
 The load capacitance requires finite time to charge and discharge. Therefore, the output does not change instantaneously.
 
-### 10.1 Charging of Load Capacitance
+### 8.1 Charging of Load Capacitance
 
 When the input changes from HIGH to LOW:
 
 - PMOS turns ON.
 - NMOS turns OFF.
-- Current flows from \(V_{DD}\) through the PMOS.
-- The output capacitance charges.
+- The output capacitance charges through the PMOS.
 
 Using a first-order RC model:
 
 $$
 V_{out}(t)=V_{DD}
-\left(
-1-e^{-\frac{t}{R_p C_L}}
-\right)
+\left(1-e^{-\frac{t}{R_pC_L}}\right)
 $$
 
-The PMOS charging time constant is:
+The charging time constant is:
 
 $$
-\boxed{\tau_p=R_p C_L}
+\boxed{\tau_p=R_pC_L}
 $$
 
-### 10.2 Discharging of Load Capacitance
+### 8.2 Discharging of Load Capacitance
 
 When the input changes from LOW to HIGH:
 
 - NMOS turns ON.
 - PMOS turns OFF.
-- The load capacitance discharges through the NMOS.
+- The output capacitance discharges through the NMOS.
 
 The output voltage is approximately:
 
 $$
-V_{out}(t)=V_{DD}e^{-\frac{t}{R_n C_L}}
+V_{out}(t)=V_{DD}e^{-\frac{t}{R_nC_L}}
 $$
 
-The NMOS discharging time constant is:
+The discharging time constant is:
 
 $$
-\boxed{\tau_n=R_n C_L}
+\boxed{\tau_n=R_nC_L}
 $$
 
-### 10.3 Effect of Load Capacitance
+### 8.3 Effect of Load Capacitance
 
 The charge stored in a capacitor is:
 
 $$
-Q=C_L V
+Q=C_LV
 $$
 
-The capacitor current is:
+Capacitor current:
 
 $$
 I=C_L\frac{dV_{out}}{dt}
@@ -879,24 +616,9 @@ $$
 t\approx\frac{C_L\Delta V}{I}
 $$
 
-Therefore, increasing the load capacitance increases the charging and discharging time.
+Increasing load capacitance increases charging and discharging time.
 
-| Load Capacitance | Charging Time | Discharging Time | Propagation Delay |
-|---|---|---|---|
-| Lower | Decreases | Decreases | Decreases |
-| Higher | Increases | Increases | Increases |
-
----
-
-## 11. Lab 2 – Transient Analysis Using SKY130
-
-### Objective
-
-To analyse the time-domain switching behaviour of the CMOS inverter and observe the charging and discharging of the output load capacitance.
-
-The transistor dimensions, supply voltage and load capacitance remain unchanged from the DC simulation. The DC input source is replaced by a periodic pulse source.
-
-### 11.1 Transient Simulation Netlist
+### 8.4 Transient Simulation Netlist
 
 **File:** `spice/inverter_tran.spice`
 
@@ -924,7 +646,7 @@ Vdd vdd 0 1.8
 Vin in 0 PULSE(0 1.8 0 0.1n 0.1n 2n 4n)
 
 * Transient Analysis
-.tran 1n 10n
+.tran 1p 10n 0 1p
 
 .control
 run
@@ -934,13 +656,11 @@ plot v(out) v(in)
 .end
 ```
 
-### 11.2 Run the Simulation
+### 8.5 Run the Simulation
 
 ```bash
 ngspice spice/inverter_tran.spice
 ```
-
-### 11.3 Pulse Input Parameters
 
 General pulse syntax:
 
@@ -958,63 +678,40 @@ PULSE(V1 V2 TD TR TF PW PER)
 | PW | Pulse width | 2 ns |
 | PER | Period | 4 ns |
 
-The input frequency is:
+Input frequency:
 
 $$
 f=\frac{1}{T}
 $$
 
 $$
-f=\frac{1}{4\times10^{-9}}
+\boxed{f=\frac{1}{4\times10^{-9}}=250\text{ MHz}}
 $$
 
-$$
-\boxed{f=250\text{ MHz}}
-$$
+The transient simulation runs for 10 ns with a maximum time step of 1 ps.
 
-### 11.4 Transient Analysis Command
-
-```spice
-.tran 1n 10n
-```
-
-- First parameter: requested output time step.
-- Second parameter: total simulation duration.
-
-The simulation runs for 10 ns.
-
-For more accurate edge and delay measurements, a finer time resolution can be used:
-
-```spice
-.tran 1p 10n 0 1p
-```
-
-### 11.5 Waveform Behaviour
+### 8.6 Waveform Behaviour
 
 | Input Transition | Output Transition | Operation |
 |---|---|---|
 | LOW → HIGH | HIGH → LOW | Discharging |
 | HIGH → LOW | LOW → HIGH | Charging |
 
-The output waveform is the inverted version of the input waveform.
+**Observations:**
 
-The output transitions are curved rather than instantaneous because the load capacitance takes finite time to charge and discharge.
-
-### Observations
-
-- Output voltage switches between approximately 0 V and 1.8 V.
+- Output switches between approximately 0 V and 1.8 V.
 - Output follows the inverse of the input.
 - Output transitions occur after finite propagation delays.
-- The load capacitance affects switching speed.
-- The transistor drive strengths determine charging and discharging capability.
+- Load capacitance affects switching speed.
+- Transistor drive strengths determine charging and discharging capability.
 
 ---
 
-## 12. Rise Time, Fall Time and Propagation Delay
+## 9. Rise Time, Fall Time and Propagation Delay
 
 Rise time, fall time and propagation delay are important parameters used to evaluate the switching performance of a digital circuit.
 
-### 12.1 Rise Time
+### 9.1 Rise Time
 
 Rise time is the time taken by the output voltage to increase from 10% to 90% of its final value.
 
@@ -1028,8 +725,6 @@ $$
 V_{90\%}=0.9\times1.8=1.62\text{ V}
 $$
 
-Rise time:
-
 $$
 \boxed{t_r=t_{90\%}-t_{10\%}}
 $$
@@ -1037,10 +732,10 @@ $$
 For a first-order RC response:
 
 $$
-t_r\approx2.2R_p C_L
+t_r\approx2.2R_pC_L
 $$
 
-### 12.2 Fall Time
+### 9.2 Fall Time
 
 Fall time is the time taken by the output voltage to decrease from 90% to 10% of its initial value.
 
@@ -1051,10 +746,10 @@ $$
 For a first-order RC response:
 
 $$
-t_f\approx2.2R_n C_L
+t_f\approx2.2R_nC_L
 $$
 
-### 12.3 Reference Voltage for Propagation Delay
+### 9.3 Propagation Delay
 
 Propagation delay is measured using the 50% supply-voltage reference.
 
@@ -1065,12 +760,10 @@ $$
 For a 1.8 V supply:
 
 $$
-V_{50\%}=\frac{1.8}{2}=0.9\text{ V}
+\boxed{V_{50\%}=0.9\text{ V}}
 $$
 
-### 12.4 High-to-Low Propagation Delay
-
-The high-to-low propagation delay is the time difference between the rising input crossing and the falling output crossing at 50% of the supply voltage.
+**High-to-low propagation delay:**
 
 $$
 \boxed{
@@ -1083,12 +776,10 @@ $$
 Approximate RC expression:
 
 $$
-t_{pHL}\approx0.69R_n C_L
+t_{pHL}\approx0.69R_nC_L
 $$
 
-### 12.5 Low-to-High Propagation Delay
-
-The low-to-high propagation delay is the time difference between the falling input crossing and the rising output crossing at 50% of the supply voltage.
+**Low-to-high propagation delay:**
 
 $$
 \boxed{
@@ -1101,12 +792,10 @@ $$
 Approximate RC expression:
 
 $$
-t_{pLH}\approx0.69R_p C_L
+t_{pLH}\approx0.69R_pC_L
 $$
 
-### 12.6 Average Propagation Delay
-
-The average propagation delay is:
+### 9.4 Average Propagation Delay
 
 $$
 \boxed{
@@ -1114,13 +803,7 @@ t_p=\frac{t_{pHL}+t_{pLH}}{2}
 }
 $$
 
-For balanced switching:
-
-$$
-t_{pHL}\approx t_{pLH}
-$$
-
-### 12.7 Delay Estimated from the SKY130 Waveform
+### 9.5 Delay Estimated from the SKY130 Waveform
 
 Approximate values visually estimated from the transient waveform:
 
@@ -1139,17 +822,11 @@ $$
 \boxed{t_p=0.315\text{ ns}\approx315\text{ ps}}
 $$
 
-**Note:** These delay values are visual estimates from the waveform, not precision measurements.
+*Note: These delay values are visual estimates from the waveform, not precision measurements.*
 
-### 12.8 Accurate Measurement Using Ngspice
+### 9.6 Accurate Measurement Using Ngspice
 
-For accurate timing measurements, use a finer transient step:
-
-```spice
-.tran 1p 10n 0 1p
-```
-
-Then use the following measurement commands:
+The following commands can be used to measure timing parameters from the transient waveform:
 
 ```spice
 * High-to-low propagation delay
@@ -1169,7 +846,7 @@ let tpavg = (tphl + tplh)/2
 print tpavg
 ```
 
-### 12.9 Connection to Clock Buffer Design
+### 9.7 Connection to Clock Buffer Design
 
 In digital circuits, balanced rise and fall delays are important for maintaining clock pulse width and duty cycle.
 
@@ -1189,9 +866,9 @@ A suitable PMOS-to-NMOS sizing ratio helps achieve balanced switching characteri
 
 ---
 
-## 13. Results and Conclusion
+## 10. Results, Conclusion and References
 
-### 13.1 Summary of SKY130 Simulation Results
+### 10.1 Summary of SKY130 Simulation Results
 
 | Parameter | Result |
 |---|---:|
@@ -1214,38 +891,40 @@ A suitable PMOS-to-NMOS sizing ratio helps achieve balanced switching characteri
 | Estimated \(t_{pHL}\) | ≈ 290 ps |
 | Estimated \(t_{pLH}\) | ≈ 340 ps |
 | Estimated average delay | ≈ 315 ps |
-<img width="1917" height="1150" alt="Screenshot 2026-12-19 075309" src="https://github.com/user-attachments/assets/345f5615-1d92-4f20-aa43-982443bdce94" />
-<img width="1917" height="1165" alt="Screenshot 2026-12-19 080209" src="https://github.com/user-attachments/assets/2f156d6a-8031-4d43-8a17-d8a0dbbbc073" />
 
+### 10.2 Simulation Waveforms
 
-### 13.2 Key Learnings
+**DC Analysis – CMOS Inverter VTC**
+
+<img width="1917" alt="CMOS inverter DC analysis waveform" src="https://github.com/user-attachments/assets/345f5615-1d92-4f20-aa43-982443bdce94" />
+
+**Transient Analysis – Input and Output Waveforms**
+
+<img width="1917" alt="CMOS inverter transient analysis waveform" src="https://github.com/user-attachments/assets/2f156d6a-8031-4d43-8a17-d8a0dbbbc073" />
+
+### 10.3 Key Learnings
 
 - Understood NMOS and PMOS operation as voltage-controlled switches.
 - Studied CMOS inverter operation and its truth table.
 - Analysed the Voltage Transfer Characteristic.
 - Understood the five operating regions of a CMOS inverter.
-- Derived the switching threshold using a velocity-saturation model.
-- Studied the effect of PMOS and NMOS sizing.
+- Studied switching threshold and transistor sizing.
 - Performed DC simulation using the SKY130 PDK.
 - Performed transient simulation using a pulse input.
 - Understood load-capacitance charging and discharging.
 - Analysed rise time, fall time and propagation delay.
 - Studied the relationship between inverter sizing and clock buffer design.
 
-### 13.3 Conclusion
+### 10.4 Conclusion
 
-Day 03 focused on the static and dynamic behaviour of a CMOS inverter through theoretical analysis and practical SPICE simulations using the SKY130 PDK.
+Day 03 focused on the static and dynamic characteristics of a CMOS inverter through theoretical analysis and practical SPICE simulations using the SKY130 PDK.
 
-The DC simulation demonstrated the inverter Voltage Transfer Characteristic and produced an approximate switching threshold of 0.88 V for a 1.8 V supply.
-
-The transistor sizing study showed how the relative PMOS and NMOS drive strengths influence the switching threshold and switching delays. The transient simulation demonstrated the charging and discharging behaviour of the output load capacitance and the effect of finite propagation delay.
+The DC simulation demonstrated the inverter VTC and produced an approximate switching threshold of 0.88 V for a 1.8 V supply. The transistor sizing study showed how relative PMOS and NMOS drive strengths influence switching characteristics. The transient simulation demonstrated load-capacitance charging and discharging, along with finite propagation delays.
 
 These concepts provide a foundation for understanding CMOS standard-cell behaviour, transistor sizing, timing characteristics and clock buffer design in VLSI.
 
----
-
-## References
+### References
 
 1. VSD – CMOS Circuit Design and SPICE Simulations using SKY130.
-2. SkyWater SKY130 Process Design Kit.
-3. Ngspice Circuit Simulator Documentation.
+2. [SkyWater SKY130 Process Design Kit](https://github.com/google/skywater-pdk).
+3. [Ngspice Circuit Simulator Documentation](https://ngspice.sourceforge.io/docs.html).
