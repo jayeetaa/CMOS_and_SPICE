@@ -34,17 +34,17 @@ An ideal CMOS inverter exhibits an instantaneous transition between logic HIGH a
 
 For an ideal symmetric inverter, the switching threshold is:
 
-\[
+$$
 V_M = \frac{V_{DD}}{2}
-\]
+$$
 
 In a practical CMOS inverter, the transition occurs over a finite input voltage range due to the non-ideal characteristics of MOS transistors.
 
 The Voltage Transfer Characteristic represents the relationship between input and output voltage:
 
-\[
-V_{out}=f(V_{in})
-\]
+$$
+V_{out} = f(V_{in})
+$$
 
 ### 3.2 Logic Voltage Parameters
 
@@ -59,9 +59,13 @@ Four important voltage parameters define the valid logic levels of a CMOS invert
 
 The input voltage regions are:
 
-- \(0 \leq V_{in} \leq V_{IL}\): Logic LOW
-- \(V_{IL} < V_{in} < V_{IH}\): Undefined region
-- \(V_{IH} \leq V_{in} \leq V_{DD}\): Logic HIGH
+$$
+\begin{aligned}
+V_{in} &\leq V_{IL} &&\Rightarrow \text{Logic LOW} \\
+V_{IL} &< V_{in} < V_{IH} &&\Rightarrow \text{Undefined Region} \\
+V_{in} &\geq V_{IH} &&\Rightarrow \text{Logic HIGH}
+\end{aligned}
+$$
 
 The undefined region is not guaranteed to be interpreted correctly as either logic LOW or logic HIGH.
 
@@ -69,15 +73,15 @@ The undefined region is not guaranteed to be interpreted correctly as either log
 
 The slope of the CMOS inverter VTC is:
 
-\[
+$$
 \frac{dV_{out}}{dV_{in}}
-\]
+$$
 
 The two unity-gain points are identified where the slope is approximately:
 
-\[
+$$
 \boxed{\frac{dV_{out}}{dV_{in}}=-1}
-\]
+$$
 
 - The lower input-voltage unity-gain point determines \(V_{IL}\).
 - The higher input-voltage unity-gain point determines \(V_{IH}\).
@@ -92,17 +96,17 @@ Noise margin represents the maximum voltage disturbance that a digital signal ca
 
 Noise Margin High represents the noise tolerance of a logic HIGH signal.
 
-\[
-\boxed{NM_H=V_{OH}-V_{IH}}
-\]
+$$
+\boxed{NM_H = V_{OH} - V_{IH}}
+$$
 
 ### 5.2 Noise Margin Low (NML)
 
 Noise Margin Low represents the noise tolerance of a logic LOW signal.
 
-\[
-\boxed{NM_L=V_{IL}-V_{OL}}
-\]
+$$
+\boxed{NM_L = V_{IL} - V_{OL}}
+$$
 
 A larger noise margin indicates better tolerance against unwanted voltage disturbances.
 
@@ -117,12 +121,13 @@ A larger noise margin indicates better tolerance against unwanted voltage distur
 
 The PMOS-to-NMOS sizing ratio influences the switching threshold voltage (\(V_M\)) and noise margins of a CMOS inverter.
 
-The sizing ratio can be expressed as:
+The sizing ratio is expressed as:
 
-\[
-\text{Sizing Ratio}=
+$$
+\text{Sizing Ratio}
+=
 \frac{W_p/L_p}{W_n/L_n}
-\]
+$$
 
 Where:
 
