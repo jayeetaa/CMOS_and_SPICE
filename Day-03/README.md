@@ -501,6 +501,13 @@ $$
 
 Define the ratio \(R\) as:
 
+$$
+\boxed{
+R=\frac{K_p|V_{DSAT,p}|}
+{K_nV_{DSAT,n}}
+}
+$$
+
 Dividing both sides by \(K_nV_{DSAT,n}\):
 
 $$
@@ -570,7 +577,7 @@ For a simplified approximation where the threshold-voltage and saturation-voltag
 
 $$
 \boxed{
-V_M\approx\frac{R V_{DD}}{1+R}
+V_M\approx\frac{RV_{DD}}{1+R}
 }
 $$
 
