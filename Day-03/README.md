@@ -485,27 +485,21 @@ $$
 Substituting the NMOS and PMOS current expressions:
 
 $$
-\begin{aligned}
-&K_n V_{DSAT,n}
+K_nV_{DSAT,n}
 \left[
 V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
 \right]
-\\
-={}&K_p|V_{DSAT,p}|
+=
+K_p|V_{DSAT,p}|
 \left[
-V_{DD}-V_M-|V_{TP}|
--\frac{|V_{DSAT,p}|}{2}
+V_{DD}-V_M-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
 \right]
-\end{aligned}
 $$
 
 Define the ratio \(R\) as:
 
 $$
-\boxed{
-R=\frac{K_p|V_{DSAT,p}|}
-{K_nV_{DSAT,n}}
-}
+R=\frac{K_p|V_{DSAT,p}|}{K_nV_{DSAT,n}}
 $$
 
 Dividing both sides by \(K_nV_{DSAT,n}\):
@@ -514,8 +508,7 @@ $$
 V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
 =
 R\left[
-V_{DD}-V_M-|V_{TP}|
--\frac{|V_{DSAT,p}|}{2}
+V_{DD}-V_M-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
 \right]
 $$
 
@@ -526,8 +519,7 @@ Expanding the right-hand side:
 $$
 V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
 =
-RV_{DD}-RV_M-R|V_{TP}|
--\frac{R|V_{DSAT,p}|}{2}
+RV_{DD}-RV_M-R|V_{TP}|-\frac{R|V_{DSAT,p}|}{2}
 $$
 
 Collecting the \(V_M\) terms:
@@ -535,9 +527,7 @@ Collecting the \(V_M\) terms:
 $$
 V_M+RV_M
 =
-V_{TN}+\frac{V_{DSAT,n}}{2}
-+RV_{DD}-R|V_{TP}|
--\frac{R|V_{DSAT,p}|}{2}
+V_{TN}+\frac{V_{DSAT,n}}{2}+RV_{DD}-R|V_{TP}|-\frac{R|V_{DSAT,p}|}{2}
 $$
 
 Therefore:
@@ -548,8 +538,7 @@ V_M(1+R)
 =
 V_{TN}+\frac{V_{DSAT,n}}{2}
 +R\left[
-V_{DD}-|V_{TP}|
--\frac{|V_{DSAT,p}|}{2}
+V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
 \right]
 }
 $$
@@ -564,21 +553,11 @@ V_M=
 \frac{
 V_{TN}+\frac{V_{DSAT,n}}{2}
 +R\left[
-V_{DD}-|V_{TP}|
--\frac{|V_{DSAT,p}|}{2}
+V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
 \right]
-}{
-1+R
-}
+}{1+R}
 }
 $$
-
-For a simplified approximation where the threshold-voltage and saturation-voltage offsets are neglected:
-
-$$
-\boxed{
-V_M\approx\frac{RV_{DD}}{1+R}
-}
 $$
 
 ### 7.7 Symmetric Inverter Condition
