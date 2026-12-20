@@ -381,44 +381,42 @@ This produces short-circuit current while the inverter is switching. If the inpu
 
 ## 7. Analytical Derivation of Switching Threshold
 
-The switching threshold can be derived by equating the drain-current magnitudes of the NMOS and PMOS.
+The switching threshold can be derived by equating the drain-current magnitudes of the NMOS and PMOS transistors.
 
 At the switching point:
 
 $$
-V_{in} = V_{out} = V_M
+V_{in}=V_{out}=V_M
 $$
 
-Under DC conditions, the load capacitor draws no steady-state current.
+Under DC steady-state conditions, the load capacitor draws no current.
 
-Applying current balance at the output node:
+Therefore, the current balance condition is:
 
 $$
-I_{D,n} = |I_{D,p}|
+I_{D,n}=|I_{D,p}|
 $$
 
 ### 7.1 Velocity-Saturation Current Model
 
-Using the simplified velocity-saturation model discussed in the previous session, and neglecting channel-length modulation:
+Using the simplified velocity-saturation model and neglecting channel-length modulation:
 
 $$
-I_D =
-\mu C_{ox}\frac{W}{L}
+I_D=\mu C_{ox}\frac{W}{L}
 \left[
 (V_{GS}-V_T)V_{DSAT}
--
-\frac{V_{DSAT}^{2}}{2}
+-\frac{V_{DSAT}^{2}}{2}
 \right]
 $$
 
 Define the NMOS and PMOS gain factors:
 
 $$
-K_n = \mu_n C_{ox}\frac{W_n}{L_n}
+K_n=\mu_n C_{ox}\frac{W_n}{L_n}
 $$
 
 $$
-K_p = \mu_p C_{ox}\frac{W_p}{L_p}
+K_p=\mu_p C_{ox}\frac{W_p}{L_p}
 $$
 
 ### 7.2 NMOS Drain Current
@@ -426,26 +424,23 @@ $$
 At the switching threshold:
 
 $$
-V_{GS,n} = V_M
+V_{GS,n}=V_M
 $$
 
-Therefore:
+Therefore, the NMOS drain current is:
 
 $$
-I_{D,n} =
-K_n
+I_{D,n}=K_n
 \left[
 (V_M-V_{TN})V_{DSAT,n}
--
-\frac{V_{DSAT,n}^{2}}{2}
+-\frac{V_{DSAT,n}^{2}}{2}
 \right]
 $$
 
 Taking \(V_{DSAT,n}\) as a positive magnitude:
 
 $$
-I_{D,n} =
-K_n V_{DSAT,n}
+I_{D,n}=K_n V_{DSAT,n}
 \left[
 V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
 \right]
@@ -456,28 +451,26 @@ $$
 For the PMOS:
 
 $$
-V_{SG,p} = V_{DD}-V_M
+V_{SG,p}=V_{DD}-V_M
 $$
 
-Using positive magnitudes for the PMOS threshold and saturation voltage:
+Using positive magnitudes for the PMOS threshold voltage and saturation voltage:
 
 $$
-|I_{D,p}| =
-K_p
+|I_{D,p}|=K_p
 \left[
 (V_{DD}-V_M-|V_{TP}|)|V_{DSAT,p}|
--
-\frac{|V_{DSAT,p}|^2}{2}
+-\frac{|V_{DSAT,p}|^2}{2}
 \right]
 $$
 
 Rearranging:
 
 $$
-|I_{D,p}| =
-K_p |V_{DSAT,p}|
+|I_{D,p}|=K_p|V_{DSAT,p}|
 \left[
-V_{DD}-V_M-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
+V_{DD}-V_M-|V_{TP}|
+-\frac{|V_{DSAT,p}|}{2}
 \right]
 $$
 
@@ -486,10 +479,10 @@ $$
 Using the current balance condition:
 
 $$
-I_{D,n} = |I_{D,p}|
+I_{D,n}=|I_{D,p}|
 $$
 
-Substituting the current equations:
+Substituting the NMOS and PMOS current equations:
 
 $$
 \begin{aligned}
@@ -497,11 +490,12 @@ $$
 \left[
 V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
 \right]
-\\
+\\[6pt]
 &=
-K_p |V_{DSAT,p}|
+K_p|V_{DSAT,p}|
 \left[
-V_{DD}-V_M-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
+V_{DD}-V_M-|V_{TP}|
+-\frac{|V_{DSAT,p}|}{2}
 \right]
 \end{aligned}
 $$
@@ -509,19 +503,18 @@ $$
 Define the relative drive-strength ratio:
 
 $$
-R =
-\frac{K_p |V_{DSAT,p}|}
+R=\frac{K_p|V_{DSAT,p}|}
 {K_n V_{DSAT,n}}
 $$
 
-Substituting \(R\):
+Substituting \(R\) into the current equation:
 
 $$
 V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
 =
-R
-\left[
-V_{DD}-V_M-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
+R\left[
+V_{DD}-V_M-|V_{TP}|
+-\frac{|V_{DSAT,p}|}{2}
 \right]
 $$
 
@@ -530,24 +523,25 @@ Expanding and rearranging:
 $$
 \begin{aligned}
 V_M(1+R)
-={}&V_{TN}+\frac{V_{DSAT,n}}{2}\\
+={}&V_{TN}+\frac{V_{DSAT,n}}{2}
+\\
 &+R\left[
-V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
+V_{DD}-|V_{TP}|
+-\frac{|V_{DSAT,p}|}{2}
 \right]
 \end{aligned}
 $$
 
 ### 7.5 Final Switching Threshold Equation
 
-Therefore:
+Therefore, the switching threshold is:
 
 $$
 \boxed{
-V_M =
+V_M=
 \frac{
 V_{TN}+\frac{V_{DSAT,n}}{2}
-+
-R\left(
++R\left(
 V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
 \right)
 }{
@@ -560,7 +554,7 @@ For a simplified approximation where the threshold-voltage and saturation-voltag
 
 $$
 \boxed{
-V_M \approx \frac{R V_{DD}}{1+R}
+V_M\approx\frac{R V_{DD}}{1+R}
 }
 $$
 
@@ -569,22 +563,24 @@ $$
 For balanced NMOS and PMOS drive strengths:
 
 $$
-R = 1
+R=1
 $$
 
-The simplified switching threshold becomes:
+Substituting \(R=1\) into the simplified switching-threshold equation:
 
 $$
-V_M = \frac{V_{DD}}{1+1}
+V_M=\frac{1\times V_{DD}}{1+1}
 $$
 
+Therefore:
+
 $$
-\boxed{V_M = \frac{V_{DD}}{2}}
+\boxed{V_M=\frac{V_{DD}}{2}}
 $$
 
-This is the ideal midpoint switching condition.
+This represents the ideal midpoint switching condition.
 
-**Note:** This derivation uses the simplified velocity-saturation model. It should not be mixed with the long-channel square-law model, which produces a different switching-threshold expression.
+**Note:** This derivation uses a simplified velocity-saturation current model. It should not be mixed with the long-channel square-law model, which produces a different switching-threshold expression.
 
 ---
 
