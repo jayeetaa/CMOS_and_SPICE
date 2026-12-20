@@ -474,48 +474,48 @@ V_{DD}-V_M-|V_{TP}|
 \right]
 $$
 
-### 7.4 Equating NMOS and PMOS Currents
-
-Using the current balance condition:
-
-$$
-I_{D,n}=|I_{D,p}|
-$$
-
-Substituting the NMOS and PMOS current equations:
-
-$$
-\begin{aligned}
-&K_n V_{DSAT,n}
-\left[
-V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
-\right]
-\\[6pt]
-&=
-K_p|V_{DSAT,p}|
-\left[
-V_{DD}-V_M-|V_{TP}|
--\frac{|V_{DSAT,p}|}{2}
-\right]
-\end{aligned}
-$$
-
-Define the relative drive-strength ratio:
-
-$$
-R=\frac{K_p|V_{DSAT,p}|}
-{K_n V_{DSAT,n}}
-$$
-
 Substituting \(R\) into the current equation:
 
 $$
-V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
+V_M - V_{TN} - \frac{V_{DSAT,n}}{2}
 =
 R\left[
-V_{DD}-V_M-|V_{TP}|
--\frac{|V_{DSAT,p}|}{2}
+V_{DD} - V_M - |V_{TP}| - \frac{|V_{DSAT,p}|}{2}
 \right]
+$$
+
+Expanding and rearranging:
+
+$$
+V_M - V_{TN} - \frac{V_{DSAT,n}}{2}
+=
+RV_{DD} - RV_M - R|V_{TP}|
+- \frac{R|V_{DSAT,p}|}{2}
+$$
+
+Collecting the \(V_M\) terms:
+
+$$
+V_M(1+R)
+=
+V_{TN}+\frac{V_{DSAT,n}}{2}
++R\left(
+V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
+\right)
+$$
+
+Therefore, the switching threshold is:
+
+$$
+\boxed{
+V_M =
+\frac{
+V_{TN}+\frac{V_{DSAT,n}}{2}
++R\left(V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}\right)
+}{
+1+R
+}
+}
 $$
 
 Expanding and rearranging:
