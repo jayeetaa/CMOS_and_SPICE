@@ -225,8 +225,7 @@ The simulation produces the Voltage Transfer Characteristic of the CMOS inverter
 The VTC illustrates the relationship between the input and output voltages.
 
 **Simulation Result: VTC Plot**
-
-![CMOS Inverter VTC](screenshots/02_day4_inv_vtc_plot_Wp1_Wn036.png)
+<img width="1917" height="1198" alt="Screenshot 2026-12-20 214852" src="https://github.com/user-attachments/assets/f900a440-5ee9-475a-a04b-d473de27c0ef" />
 
 ### Observations
 
@@ -243,12 +242,11 @@ Cursor measurements were captured from the simulated VTC to examine two points i
 
 | Measurement | Input Voltage (V) | Output Voltage (V) |
 |---|---:|---:|
-| Point 1 | 0.831967 | 1.51818 |
-| Point 2 | 1.0041 | 0.0863636 |
+| Point 1 | 0.742553 | 1.74545 |
+| Point 2 | 0.989362 | 0.0927273 |
 
 **Simulation Result: Cursor Measurements**
-
-![VTC Cursor Measurements](screenshots/03_day4_inv_vtc_cursor_points_VIL_VIH.png)
+<img width="1915" height="1056" alt="Screenshot 2026-12-20 215611" src="https://github.com/user-attachments/assets/09b10ea5-6af0-4c88-8b07-9ca9153dc377" />
 
 **Important:** These values are recorded cursor coordinates, not independently verified \(V_{IL}\) and \(V_{IH}\) values. The derivative of the VTC must be checked to confirm the unity-gain condition before identifying the actual noise-margin voltage limits.
 
