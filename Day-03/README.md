@@ -474,76 +474,101 @@ V_{DD}-V_M-|V_{TP}|
 \right]
 $$
 
-Substituting \(R\) into the current equation:
+### 7.4 Defining the Current Ratio
+
+From the current balance condition:
 
 $$
-V_M - V_{TN} - \frac{V_{DSAT,n}}{2}
-=
-R\left[
-V_{DD} - V_M - |V_{TP}| - \frac{|V_{DSAT,p}|}{2}
-\right]
+I_{D,n}=|I_{D,p}|
 $$
 
-Expanding and rearranging:
-
-$$
-V_M - V_{TN} - \frac{V_{DSAT,n}}{2}
-=
-RV_{DD} - RV_M - R|V_{TP}|
-- \frac{R|V_{DSAT,p}|}{2}
-$$
-
-Collecting the \(V_M\) terms:
-
-$$
-V_M(1+R)
-=
-V_{TN}+\frac{V_{DSAT,n}}{2}
-+R\left(
-V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
-\right)
-$$
-
-Therefore, the switching threshold is:
-
-$$
-\boxed{
-V_M =
-\frac{
-V_{TN}+\frac{V_{DSAT,n}}{2}
-+R\left(V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}\right)
-}{
-1+R
-}
-}
-$$
-
-Expanding and rearranging:
+Substituting the NMOS and PMOS current expressions:
 
 $$
 \begin{aligned}
-V_M(1+R)
-={}&V_{TN}+\frac{V_{DSAT,n}}{2}
+&K_n V_{DSAT,n}
+\left[
+V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
+\right]
 \\
-&+R\left[
-V_{DD}-|V_{TP}|
+={}&K_p|V_{DSAT,p}|
+\left[
+V_{DD}-V_M-|V_{TP}|
 -\frac{|V_{DSAT,p}|}{2}
 \right]
 \end{aligned}
 $$
 
-### 7.5 Final Switching Threshold Equation
+Define the ratio \(R\) as:
 
-Therefore, the switching threshold is:
+$$
+\boxed{
+R=\frac{K_p|V_{DSAT,p}|}
+{K_n V_{DSAT,n}}
+}
+$$
+
+Dividing both sides by \(K_n V_{DSAT,n}\):
+
+$$
+V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
+=
+R\left[
+V_{DD}-V_M-|V_{TP}|
+-\frac{|V_{DSAT,p}|}{2}
+\right]
+$$
+
+### 7.5 Expanding and Rearranging
+
+Expanding the right-hand side:
+
+$$
+\begin{aligned}
+V_M-V_{TN}-\frac{V_{DSAT,n}}{2}
+={}&RV_{DD}-RV_M-R|V_{TP}|
+\\
+&-\frac{R|V_{DSAT,p}|}{2}
+\end{aligned}
+$$
+
+Collecting the \(V_M\) terms:
+
+$$
+\begin{aligned}
+V_M+RV_M
+={}&V_{TN}+\frac{V_{DSAT,n}}{2}
+\\
+&+RV_{DD}-R|V_{TP}|
+-\frac{R|V_{DSAT,p}|}{2}
+\end{aligned}
+$$
+
+Therefore:
+
+$$
+V_M(1+R)
+=
+V_{TN}+\frac{V_{DSAT,n}}{2}
++R\left[
+V_{DD}-|V_{TP}|
+-\frac{|V_{DSAT,p}|}{2}
+\right]
+$$
+
+### 7.6 Final Switching Threshold Equation
+
+Dividing both sides by \(1+R\):
 
 $$
 \boxed{
 V_M=
 \frac{
 V_{TN}+\frac{V_{DSAT,n}}{2}
-+R\left(
-V_{DD}-|V_{TP}|-\frac{|V_{DSAT,p}|}{2}
-\right)
++R\left[
+V_{DD}-|V_{TP}|
+-\frac{|V_{DSAT,p}|}{2}
+\right]
 }{
 1+R
 }
@@ -558,7 +583,7 @@ V_M\approx\frac{R V_{DD}}{1+R}
 }
 $$
 
-### 7.6 Symmetric Inverter Condition
+### 7.7 Symmetric Inverter Condition
 
 For balanced NMOS and PMOS drive strengths:
 
@@ -581,7 +606,6 @@ $$
 This represents the ideal midpoint switching condition.
 
 **Note:** This derivation uses a simplified velocity-saturation current model. It should not be mixed with the long-channel square-law model, which produces a different switching-threshold expression.
-
 ---
 
 ## 8. Effect of Transistor Sizing
