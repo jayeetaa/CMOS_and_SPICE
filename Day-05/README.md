@@ -66,8 +66,8 @@ The CMOS inverter is simulated at different supply voltages using DC sweep analy
 **Objective:** Compare the inverter Voltage Transfer Characteristics (VTC) at different supply voltage levels and study the effect of supply scaling on inverter behavior.
 
 **Simulation waveform**
-
-![CMOS inverter VTC under different supply voltages](images/day05_supply_variation.png)
+<img width="943" height="963" alt="Screenshot 2026-12-21 080133" src="https://github.com/user-attachments/assets/2f7ccca2-14a6-4d65-be9a-4efd3a8b0559" />
+<img width="1915" height="1083" alt="Screenshot 2026-12-21 080610" src="https://github.com/user-attachments/assets/0eccfc0e-c96f-45b1-a39c-abff4d9a8941" />
 
 ## 3. Experiment 2 – Device Variation (D5SK2)
 
@@ -133,8 +133,8 @@ NGSpice simulations are used to investigate the effect of device parameter varia
 - Stronger PMOS operation generally shifts the inverter switching threshold higher.
 
 **Simulation waveform**
-
-![CMOS inverter VTC under device variations](images/day05_device_variation.png)
+<img width="682" height="890" alt="Screenshot 2026-12-21 162528" src="https://github.com/user-attachments/assets/44c475de-1760-424b-ad74-9e2b946006e6" />
+<img width="1917" height="1043" alt="Screenshot 2026-12-21 164513" src="https://github.com/user-attachments/assets/fa2627ea-ccf0-47b0-8cf4-98ffd6912f0b" />
 
 ## 4. Key Learnings
 
