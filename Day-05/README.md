@@ -10,26 +10,31 @@
 
 ## 1. Introduction
 
-Day 05 focuses on understanding how **power supply variations and device variations** affect the performance of a CMOS inverter.
+Day 05 focuses on evaluating CMOS inverter robustness under **power supply and device variations** using NGSpice and the SKY130 PDK.
 
-The study is divided into two experiments:
+The study covers two experiments:
 
-1. **Power Supply Variation:** Evaluating inverter behavior at different supply voltages.
-2. **Device Variation:** Understanding the effects of transistor dimensions and gate oxide thickness on inverter characteristics.
+- **D5SK1:** CMOS inverter robustness under power supply variations.
+- **D5SK2:** CMOS inverter robustness under device variations.
 
 ## 2. Experiment 1 – Power Supply Variation (D5SK1)
 
-### 2.1 Understanding Supply Voltage Variation
+### 2.1 Effect of Supply Voltage
 
 The dynamic power consumption of a CMOS circuit is:
 
 $$
-P_{dynamic} = \alpha C_L V_{DD}^{2} f
+P_{\text{dynamic}} = \alpha C_L V_{DD}^{2} f
 $$
 
-where $\alpha$ is the switching activity, $C_L$ is the load capacitance, $V_{DD}$ is the supply voltage, and $f$ is the operating frequency.
+where:
 
-Since dynamic power depends on the square of the supply voltage, reducing $V_{DD}$ reduces power consumption.
+- $\alpha$ – Switching activity factor
+- $C_L$ – Load capacitance
+- $V_{DD}$ – Supply voltage
+- $f$ – Operating frequency
+
+Since dynamic power is proportional to the square of the supply voltage, reducing $V_{DD}$ significantly reduces dynamic power consumption.
 
 ### 2.2 Advantages and Disadvantages of Low Supply Voltage
 
@@ -41,7 +46,7 @@ Since dynamic power depends on the square of the supply voltage, reducing $V_{DD
 **Disadvantages**
 - Reduced transistor drive current.
 - Increased propagation delay.
-- Potential reduction in noise margins.
+- Possible reduction in noise margins.
 
 ### 2.3 NGSpice Simulation – Supply Variation
 
@@ -58,24 +63,24 @@ The CMOS inverter is simulated at different supply voltages using DC sweep analy
 | Temperature | 27°C |
 | Supply voltage | 0.8 V – 1.8 V |
 
-**Objective:** Compare the inverter Voltage Transfer Characteristics (VTC) at different supply voltages and understand how supply scaling affects inverter operation.
+**Objective:** Compare the inverter Voltage Transfer Characteristics (VTC) at different supply voltage levels and study the effect of supply scaling on inverter behavior.
 
 **Simulation waveform**
 
-_Add your supply variation VTC plot here._
+![CMOS inverter VTC under different supply voltages](images/day05_supply_variation.png)
 
 ## 3. Experiment 2 – Device Variation (D5SK2)
 
-Device variations occur during semiconductor fabrication. They can change transistor dimensions and electrical properties, affecting the performance of a CMOS inverter.
+Device variations occur during semiconductor fabrication and can affect transistor dimensions and electrical characteristics. These variations influence transistor drive strength and CMOS inverter performance.
 
 ### 3.1 Etching Process Variation
 
-The etching process determines the physical dimensions of a transistor. Variations during etching can change the effective channel width and channel length.
+The etching process determines the physical dimensions of a transistor. Variations during fabrication can change the effective channel width ($W$) and channel length ($L$).
 
 The transistor aspect ratio is:
 
 $$
-\frac{W}{L}
+\text{Aspect Ratio} = \frac{W}{L}
 $$
 
 For a simplified long-channel MOSFET operating in saturation:
@@ -85,54 +90,66 @@ I_D = \frac{1}{2}\mu C_{ox}
 \frac{W}{L}(V_{GS}-V_T)^2
 $$
 
-A change in $W/L$ affects transistor drive current and can shift the inverter switching threshold.
+where:
+
+- $\mu$ – Carrier mobility
+- $C_{ox}$ – Gate oxide capacitance per unit area
+- $W$ – Channel width
+- $L$ – Channel length
+- $V_{GS}$ – Gate-to-source voltage
+- $V_T$ – Threshold voltage
+
+Changes in channel dimensions affect transistor drive current and can influence the inverter switching threshold.
 
 ### 3.2 Gate Oxide Thickness Variation
 
 Gate oxide thickness affects the capacitance between the transistor gate and channel.
 
-The oxide capacitance per unit area is:
+The gate oxide capacitance per unit area is:
 
 $$
 C_{ox} = \frac{\varepsilon_{ox}}{t_{ox}}
 $$
 
-where $\varepsilon_{ox}$ is the oxide permittivity and $t_{ox}$ is the oxide thickness.
+where:
 
-- Thinner oxide increases gate oxide capacitance.
-- Thicker oxide decreases gate oxide capacitance.
+- $\varepsilon_{ox}$ – Oxide permittivity
+- $t_{ox}$ – Gate oxide thickness
+
+- **Thinner oxide:** Higher gate oxide capacitance.
+- **Thicker oxide:** Lower gate oxide capacitance.
 
 These changes influence transistor characteristics and inverter switching behavior.
 
 ### 3.3 NGSpice Simulation – Device Variation
 
-NGSpice is used to study the effect of device parameter variations on CMOS inverter VTC characteristics.
+NGSpice simulations are used to investigate the effect of device parameter variations on CMOS inverter VTC characteristics.
 
-**Important observations:**
+**Key observations:**
 
-- Changes in channel dimensions affect transistor drive strength.
-- Changes in oxide thickness affect gate capacitance.
+- Channel dimension variations affect transistor drive strength.
+- Gate oxide thickness variations affect gate capacitance.
 - Stronger NMOS operation generally shifts the inverter switching threshold lower.
 - Stronger PMOS operation generally shifts the inverter switching threshold higher.
 
 **Simulation waveform**
 
-_Add your device variation VTC plot here._
+![CMOS inverter VTC under device variations](images/day05_device_variation.png)
 
 ## 4. Key Learnings
 
-- Understood the effect of supply voltage variation on CMOS inverter behavior.
-- Studied the relationship between supply voltage and dynamic power.
-- Learned the advantages and disadvantages of low-voltage operation.
-- Understood how etching variations affect transistor dimensions.
-- Studied the effect of gate oxide thickness on gate capacitance.
-- Analyzed how NMOS and PMOS strength variations influence inverter switching behavior.
-- Explored CMOS inverter robustness using NGSpice and SKY130.
+- Studied the effect of supply voltage variations on CMOS inverter behavior.
+- Understood the relationship between supply voltage and dynamic power consumption.
+- Examined the advantages and disadvantages of low-voltage operation.
+- Learned how etching variations affect transistor dimensions.
+- Understood the influence of gate oxide thickness on gate capacitance.
+- Analyzed how NMOS and PMOS strength variations affect inverter switching behavior.
+- Explored CMOS inverter robustness using NGSpice and SKY130 device models.
 
 ## 5. Conclusion
 
-Day 05 demonstrated how power supply and device variations influence CMOS inverter performance. The study of these variations helps in understanding power consumption, transistor behavior, and the robustness of CMOS circuits under different operating conditions.
+Day 05 demonstrated how power supply and device variations influence CMOS inverter performance. Understanding these variations is essential for evaluating transistor behavior, power consumption, and the robustness of CMOS circuits.
 
 ---
 
-**Tools:** NGSpice | SKY130 PDK | Linux
+**Tools Used:** NGSpice | SKY130 PDK | Linux
